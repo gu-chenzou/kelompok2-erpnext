@@ -1,0 +1,2 @@
+ad18174cdd2141c2e2dd8db0dd7b71ba7e99c4afed76eeb40b3740dee71e1592  cmp_uat_setup_v2.sh
+f728cc3c1debdb8ce5d861c8dd14bd5876536f4937ed5e8bcafb164fc219f157  README.txt

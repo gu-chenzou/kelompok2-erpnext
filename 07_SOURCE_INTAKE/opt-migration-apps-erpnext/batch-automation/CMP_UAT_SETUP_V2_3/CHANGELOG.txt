@@ -1,0 +1,10 @@
+V2.3 CHANGELOG
+1. Berdasarkan metadata Workflow aktual dari site frontend, tidak lagi mengharapkan Workflow.conditions atau Workflow.condition pada parent.
+2. Validasi condition dan allow_self_approval dilakukan pada child table Workflow Transition.
+3. Tidak memasang Workflow pada DocType BOM. Dokumentasi ERPNext menjelaskan Workflow menggantikan alur Save/Submit normal pada DocType yang dipasangi Workflow; karena parent site tidak memiliki scope condition, hal ini berisiko mempengaruhi seluruh BOM.
+4. Maker-Checker M04 dipindahkan ke custom DocType terisolasi: CMP UAT BOM Change Request.
+5. Change Request tertaut ke BOM draft M04, dengan Maker Submit for Approval dan Checker Approve.
+6. Checker tetap meninjau dan submit BOM draft secara terpisah setelah approval Change Request; tidak ada auto-submit.
+7. Menambahkan preflight untuk DocType, DocField, DocPerm, Workflow Action Master dan Module Def.
+8. Memisahkan marker, result, dan backup path V2.3 dari versi sebelumnya.
+9. Workbook tidak disertakan.

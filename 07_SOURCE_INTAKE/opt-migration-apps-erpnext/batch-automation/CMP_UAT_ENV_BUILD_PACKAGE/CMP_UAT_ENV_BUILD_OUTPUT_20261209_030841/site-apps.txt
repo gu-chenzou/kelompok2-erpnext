@@ -1,0 +1,3 @@
+
+frappe  16.55.2 UNVERSIONED
+erpnext 16.54.0 UNVERSIONED

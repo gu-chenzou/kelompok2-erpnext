@@ -1,0 +1,60 @@
+{
+  "site": "frontend",
+  "company_expected": "PT Cakrawala Manufaktur Presisi",
+  "period": {
+    "from": "2026-01-01",
+    "to": "2026-12-31"
+  },
+  "generated_at": "2026-12-08 07:14:16.221808",
+  "mode": "READ_ONLY",
+  "warnings": [],
+  "company": {
+    "name": "PT Cakrawala Manufaktur Presisi",
+    "abbr": "PCMP",
+    "default_currency": "IDR",
+    "default_inventory_account": "1141.000 - Persediaan Barang - PCMP",
+    "stock_adjustment_account": "5110.020 - Penyesuaian Stock - PCMP",
+    "default_expense_account": "4210.000 - HPP Pembelian - PCMP",
+    "default_warehouse": "CMP RM - PCMP",
+    "default_wip_warehouse": "CMP WIP - PCMP",
+    "default_scrap_warehouse": "CMP Scrap - PCMP",
+    "default_receivable_account": "1131.0010 - Piutang Dagang - PCMP",
+    "default_payable_account": "2111.001 - Hutang Dagang Dalam Negeri - PCMP",
+    "default_income_account": "4110.000 - Penjualan - PCMP"
+  },
+  "master_counts": {
+    "Item": 113,
+    "Customer": 61,
+    "Supplier": 45,
+    "Item Price": 105,
+    "Warehouse": 7,
+    "Workstation": 8,
+    "Operation": 8,
+    "BOM": 84,
+    "Quality Inspection Template": 2,
+    "Cost Center": 2,
+    "Account": 223,
+    "UOM": 239
+  },
+  "downstream": {},
+  "bins": [],
+  "item_prices": [],
+  "stock_ledger_summary": [
+    {
+      "entries": 71,
+      "first_posting": "2026-12-07",
+      "last_posting": "2026-12-07",
+      "net_qty": -24.0
+    }
+  ],
+  "gl_summary": [
+    {
+      "entries": 32,
+      "first_posting": "2026-11-24",
+      "last_posting": "2026-12-07",
+      "total_debit": 20599000.0,
+      "total_credit": 20599000.0,
+      "difference": 0.0
+    }
+  ]
+}

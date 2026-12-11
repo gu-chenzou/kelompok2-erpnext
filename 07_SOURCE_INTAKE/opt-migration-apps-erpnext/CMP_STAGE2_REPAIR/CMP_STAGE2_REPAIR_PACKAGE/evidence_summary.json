@@ -1,0 +1,204 @@
+{
+  "extraction": {
+    "generated_at": "2026-12-09 11:46:10",
+    "site": "frontend",
+    "company": "PT Cakrawala Manufaktur Presisi",
+    "abbr": "PCMP",
+    "status": "SUCCESS",
+    "mode": "READ_ONLY",
+    "errors": 0,
+    "doctype_counts": {
+      "Item": 114,
+      "Supplier": 45,
+      "Customer": 61,
+      "UOM": 239,
+      "Price List": 3,
+      "Warehouse": 20,
+      "Workstation": 8,
+      "Workstation Type": 4,
+      "Operation": 8,
+      "BOM": 91,
+      "Item Price": 106,
+      "Account": 223,
+      "Cost Center": 2,
+      "Purchase Order": 132,
+      "Purchase Receipt": 0,
+      "Purchase Invoice": 0,
+      "Sales Order": 38,
+      "Delivery Note": 2,
+      "Sales Invoice": 2,
+      "Production Plan": 2,
+      "Work Order": 4,
+      "Job Card": 4,
+      "Stock Entry": 15,
+      "Stock Reconciliation": 1,
+      "Quality Inspection": 3,
+      "Quality Inspection Template": 2,
+      "Stock Ledger Entry": 71,
+      "GL Entry": 32,
+      "Workflow": 1,
+      "Role": 52,
+      "DocPerm": 62,
+      "User": 2,
+      "Has Role": 4,
+      "User Permission": 0
+    }
+  },
+  "bom": {
+    "workbook_bom_parents": 88,
+    "live_bom_total": 91,
+    "live_submitted_active_default": 88,
+    "live_submitted_active_nondefault": 1,
+    "live_cancelled": 2,
+    "workbook_vs_live": "All 88 active/default BOMs align after applying the workbook's explicit M04 final revision: FG-PLC-001 RM-WIRE qty 2.5 (baseline import sheet has 2.0; FORM - Revisi M04 explicitly changes 2.0 to 2.5).",
+    "item_reference_errors": 0,
+    "uom_mismatches": 0,
+    "leaf_component_price_gaps": 0,
+    "bom_cycles": 0,
+    "duplicate_active_defaults": 0
+  },
+  "costing": {
+    "bom": "BOM-SA-ECP-001",
+    "item": "SA-ECP",
+    "price_list": "CMP Buying",
+    "rm_cost_as_per": "Price List",
+    "component_rates": [
+      {
+        "item": "RM-PCB-ECP",
+        "qty": 1,
+        "uom": "Nos",
+        "rate": 820000,
+        "amount": 820000
+      },
+      {
+        "item": "RM-TERM",
+        "qty": 2,
+        "uom": "Nos",
+        "rate": 4000,
+        "amount": 8000
+      }
+    ],
+    "raw_material_cost": 828000,
+    "operations": [
+      {
+        "operation": "OP-PREP-A",
+        "workstation": "WS01",
+        "minutes": 6,
+        "hour_rate": 60000,
+        "cost": 6000
+      },
+      {
+        "operation": "OP-SUB-A",
+        "workstation": "WS02",
+        "minutes": 12,
+        "hour_rate": 90000,
+        "cost": 18000
+      }
+    ],
+    "operating_cost": 24000,
+    "total_cost": 852000,
+    "observed_wrong_result": 32000,
+    "difference": 820000,
+    "interpretation": "Rp32.000 equals RM-TERM Rp8.000 + operating cost Rp24.000; it omits RM-PCB-ECP Rp820.000. Live Item Price has RM-PCB-ECP at Rp820.000 on CMP Buying. A separate CMP UAT Buying row is for RM-PCB-ECP-UAT, not RM-PCB-ECP. The current live submitted BOM total is Rp852.000."
+  },
+  "company_accounts": {
+    "default_receivable": "1131.0010 - Piutang Dagang - PCMP",
+    "default_payable": "2111.001 - Hutang Dagang Dalam Negeri - PCMP",
+    "default_inventory": "1141.000 - Persediaan Barang - PCMP",
+    "default_income": "4110.000 - Penjualan - PCMP",
+    "default_expense": "4210.000 - HPP Pembelian - PCMP",
+    "stock_received_but_not_billed": "2115.000 - Stock Diterima Tapi Tidak Ditagih - PCMP",
+    "stock_adjustment": "5110.020 - Penyesuaian Stock - PCMP",
+    "default_operating_cost": "Beban Operasi Terkapitalisasi Simulasi - PCMP",
+    "cost_center": "Main - PCMP",
+    "new_accounts_exist": [
+      "Beban Scrap Simulasi - PCMP",
+      "Beban Operasi Terkapitalisasi Simulasi - PCMP"
+    ]
+  },
+  "workflow_qc": {
+    "active_workflow": "CMP UAT BOM Change Request Approval",
+    "workflow_document_type": "CMP UAT BOM Change Request",
+    "doctype_present": false,
+    "maker_user": "cmp.uat.maker@example.com",
+    "checker_user": "cmp.uat.checker@example.com",
+    "role_assignment_present": true,
+    "quality_templates": [
+      "CMP PCB Incoming",
+      "CMP PLC Outgoing"
+    ],
+    "quality_inspections": 3,
+    "quality_inspections_status": {
+      "Accepted": 2,
+      "Rejected": 1
+    },
+    "quarantine_warehouses": [
+      {
+        "name": "CMP Karantina - PCMP",
+        "flag": 0,
+        "stock_ledger_entries": 2,
+        "has_bin": true,
+        "action": "DO NOT CHANGE"
+      },
+      {
+        "name": "CMP UAT ECP Karantina - PCMP",
+        "flag": 0,
+        "stock_ledger_entries": 0,
+        "has_bin": false,
+        "action": "Set is_rejected_warehouse=1"
+      },
+      {
+        "name": "CMP UAT HMI Karantina - PCMP",
+        "flag": 0,
+        "stock_ledger_entries": 0,
+        "has_bin": false,
+        "action": "Set is_rejected_warehouse=1"
+      },
+      {
+        "name": "CMP UAT PLC Karantina - PCMP",
+        "flag": 0,
+        "stock_ledger_entries": 0,
+        "has_bin": false,
+        "action": "Set is_rejected_warehouse=1"
+      }
+    ]
+  },
+  "transactions": {
+    "Purchase Order": {
+      "submitted": 132,
+      "status": "To Receive and Bill"
+    },
+    "Purchase Receipt": {
+      "count": 0
+    },
+    "Purchase Invoice": {
+      "count": 0
+    },
+    "Sales Order": {
+      "submitted": 36,
+      "cancelled": 2,
+      "completed": 1
+    },
+    "Delivery Note": {
+      "submitted": 1,
+      "draft": 1
+    },
+    "Sales Invoice": {
+      "submitted": 2
+    },
+    "Work Order": {
+      "submitted": 4,
+      "completed": 4
+    },
+    "Stock Entry": {
+      "submitted": 14,
+      "draft": 1
+    },
+    "Stock Ledger Entry": {
+      "count": 71
+    },
+    "GL Entry": {
+      "count": 32
+    }
+  }
+}

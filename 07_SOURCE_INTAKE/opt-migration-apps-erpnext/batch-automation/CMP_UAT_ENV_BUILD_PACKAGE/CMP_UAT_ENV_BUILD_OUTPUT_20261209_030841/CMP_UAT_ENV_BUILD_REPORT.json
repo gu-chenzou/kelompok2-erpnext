@@ -1,0 +1,206 @@
+{
+  "status": "BUILD_FAILED_ROLLED_BACK",
+  "site": "frontend",
+  "company": "PT Cakrawala Manufaktur Presisi",
+  "built_at": "2026-12-09 10:09:06.872467",
+  "manifest_version": 1,
+  "audit_run_id": "20261208_223847",
+  "workbook_sha256": "3b553e937d72dcf4c94193ccdd1bd4ac03be970aad5f07264532ce05896e1777",
+  "uat_boms": [],
+  "stock_entries": [],
+  "permissions": {},
+  "quarantine_warehouses_updated": [],
+  "preservation_checks": {},
+  "scenario_status": "PREPARED_NOT_EXECUTED",
+  "workbook_bom_reconciliation": {
+    "selected_bom_count": 10,
+    "component_qty_uom_operation_specs_match_after_selecting_fg_plc_001_v2": true,
+    "source_of_truth": "BOM workbook sheets supply intended component, quantity, UOM and operation definitions. The live ERPNext frontend is authoritative for already-imported BOM versions, current master IDs, current Item Price, warehouses, DocType fields and permissions. Existing BOMs are not re-imported; UAT copies are reconciled from live records, with the dedicated M02 component substitution applied only to the UAT SA-ECP copy.",
+    "note": "Workbook non-BOM sheets, transaction data, dashboard/test-register suggestions, stock balances and account defaults are not treated as authoritative. M01-M08 follow the previously agreed scenario definitions, not the workbook test register.",
+    "uat_only_override": "The SA-ECP UAT copy substitutes RM-PCB-ECP-UAT for source RM-PCB-ECP, with the same qty/UOM and live-validated rate from CMP UAT Buying; source/production BOM remains unchanged."
+  },
+  "company_account_setup": {
+    "accounts": {
+      "default_receivable_account": {
+        "old": "1131.0010 - Piutang Dagang - PCMP",
+        "new": "1131.0010 - Piutang Dagang - PCMP",
+        "changed": false
+      },
+      "default_payable_account": {
+        "old": "2111.001 - Hutang Dagang Dalam Negeri - PCMP",
+        "new": "2111.001 - Hutang Dagang Dalam Negeri - PCMP",
+        "changed": false
+      },
+      "default_operating_cost_account": {
+        "old": "Beban Operasi Terkapitalisasi Simulasi - PCMP",
+        "new": "Beban Operasi Terkapitalisasi Simulasi - PCMP",
+        "changed": false
+      }
+    },
+    "changed": false
+  },
+  "stock_buffer_validation": [
+    {
+      "lane": "ECP",
+      "item_code": "RM-ECP-CAB",
+      "scenario_requirement": 2.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 6.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "ECP",
+      "item_code": "RM-PCB-ECP-UAT",
+      "scenario_requirement": 2.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 0.0,
+      "shortage_exception": true
+    },
+    {
+      "lane": "ECP",
+      "item_code": "RM-TERM",
+      "scenario_requirement": 20.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 60.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "ECP",
+      "item_code": "RM-PS24",
+      "scenario_requirement": 2.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 6.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "ECP",
+      "item_code": "RM-WIRE",
+      "scenario_requirement": 7.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 21.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "ECP",
+      "item_code": "RM-ECP-IO",
+      "scenario_requirement": 4.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 12.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "ECP",
+      "item_code": "RM-ECP-KIT",
+      "scenario_requirement": 2.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 6.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "ECP",
+      "item_code": "RM-SCREW",
+      "scenario_requirement": 8.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 24.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "PLC",
+      "item_code": "RM-HS",
+      "scenario_requirement": 5.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 15.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "PLC",
+      "item_code": "RM-PCB-PLC",
+      "scenario_requirement": 5.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 15.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "PLC",
+      "item_code": "RM-TERM",
+      "scenario_requirement": 36.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 108.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "PLC",
+      "item_code": "RM-PS24",
+      "scenario_requirement": 5.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 15.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "PLC",
+      "item_code": "RM-WIRE",
+      "scenario_requirement": 16.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 48.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "PLC",
+      "item_code": "RM-SCREW",
+      "scenario_requirement": 20.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 60.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "HMI",
+      "item_code": "RM-PCB-HMI",
+      "scenario_requirement": 7.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 21.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "HMI",
+      "item_code": "RM-HS",
+      "scenario_requirement": 7.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 21.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "HMI",
+      "item_code": "RM-TERM",
+      "scenario_requirement": 40.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 120.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "HMI",
+      "item_code": "RM-PS24",
+      "scenario_requirement": 7.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 21.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "HMI",
+      "item_code": "RM-WIRE",
+      "scenario_requirement": 17.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 51.0,
+      "shortage_exception": false
+    },
+    {
+      "lane": "HMI",
+      "item_code": "RM-SCREW",
+      "scenario_requirement": 28.0,
+      "buffer_factor": 3.0,
+      "opening_stock": 84.0,
+      "shortage_exception": false
+    }
+  ],
+  "error": "UAT BOM total cost differs from audited live-price baseline for SA-ECP: expected 852000.0, got 32000.0",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/CMP_UAT_BUILD_PACKAGE/cmp_uat_build.py\", line 1322, in run\n    doc = _build_bom(d, sa_docs, manifest)\n  File \"/tmp/CMP_UAT_BUILD_PACKAGE/cmp_uat_build.py\", line 811, in _build_bom\n    _fail(\"UAT BOM total cost differs from audited live-price baseline for {}: expected {}, got {}\".format(\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        defn[\"item\"], expected_cost, doc.total_cost\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ))\n    ^^\n  File \"/tmp/CMP_UAT_BUILD_PACKAGE/cmp_uat_build.py\", line 26, in _fail\n    raise RuntimeError(message)\nRuntimeError: UAT BOM total cost differs from audited live-price baseline for SA-ECP: expected 852000.0, got 32000.0\n"
+}

@@ -1,0 +1,6924 @@
+{
+  "site": "frontend",
+  "company": "PT Cakrawala Manufaktur Presisi",
+  "source_workbook": "ERPNext_Cakrawala_Revisi_80_Final(1).xlsx",
+  "source_sheet": "IMPOR - BOM FG",
+  "fg_count": 80,
+  "sub_bom_map": {
+    "SA-PLC": "BOM-SA-PLC-001",
+    "SA-MDR": "BOM-SA-MDR-001",
+    "SA-SEN": "BOM-SA-SEN-001",
+    "SA-HMI": "BOM-SA-HMI-001",
+    "SA-PDU": "BOM-SA-PDU-001",
+    "SA-ECP": "BOM-SA-ECP-001",
+    "SA-VFD": "BOM-SA-VFD-001",
+    "SA-SCM": "BOM-SA-SCM-001"
+  },
+  "implementation_adjustments": [
+    {
+      "field": "BOM Item.do_not_explode",
+      "workbook_value_for_subassembly": 1,
+      "implementation_value": 0,
+      "reason": "ERPNext v16 BOM.validate/set_bom_material_details clears BOM Item.bom_no when do_not_explode=1. Production Plan subassembly generation reads BOM Item.bom_no. To create a traceable subassembly link and subassembly Work Order, use explicit bom_no and do_not_explode=0."
+    },
+    {
+      "field": "BOM Item.bom_no",
+      "workbook_value": "blank",
+      "implementation_value": "explicit active submitted child BOM",
+      "reason": "Required to identify the exact subassembly BOM; verified against ERPNext v16 source behavior."
+    },
+    {
+      "field": "BOM.set_rate_of_sub_assembly_item_based_on_bom",
+      "implementation_value": 1,
+      "reason": "Use linked child BOM cost as the subassembly component rate."
+    },
+    {
+      "field": "Existing submitted FG BOMs",
+      "implementation_value": "Create new version as a new BOM document; do not cancel or overwrite prior BOMs",
+      "reason": "Preserve existing Work Order references and historical BOM versions."
+    }
+  ],
+  "finished_goods": [
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PLC-001",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PLC",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 152000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 2.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0,
+          "quantity_override_reason": "FORM - Revisi M04: approved revision from 2.0 to 2.5"
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 18,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 10,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PLC-002",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PLC",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 152000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 2.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 21,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 12,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PLC-003",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PLC",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 152000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 24,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 14,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PLC-004",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PLC",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 152000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 8,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 27,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 16,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PLC-005",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PLC",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 152000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 10,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 30,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 18,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PLC-006",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PLC",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 152000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 33,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 20,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PLC-007",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PLC",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 152000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 36,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 22,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PLC-008",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PLC",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 152000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 39,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 24,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PLC-009",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PLC",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 152000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 8,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 42,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 26,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PLC-010",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PLC",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 152000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 10,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 45,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 28,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-MDR-001",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-MDR",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 192000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 2,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 18,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 10,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-MDR-002",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-MDR",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 192000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 2.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 21,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 12,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-MDR-003",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-MDR",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 192000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 24,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 14,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-MDR-004",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-MDR",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 192000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 8,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 27,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 16,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-MDR-005",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-MDR",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 192000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 10,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 30,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 18,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-MDR-006",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-MDR",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 192000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 33,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 20,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-MDR-007",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-MDR",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 192000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 36,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 22,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-MDR-008",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-MDR",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 192000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 39,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 24,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-MDR-009",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-MDR",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 192000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 8,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 42,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 26,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-MDR-010",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-MDR",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 192000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 10,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 45,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 28,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SEN-001",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SEN",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 127000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 2,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 18,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 10,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SEN-002",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SEN",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 127000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 2.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 21,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 12,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SEN-003",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SEN",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 127000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 24,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 14,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SEN-004",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SEN",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 127000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 8,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 27,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 16,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SEN-005",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SEN",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 127000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 10,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 30,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 18,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SEN-006",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SEN",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 127000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 33,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 20,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SEN-007",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SEN",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 127000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 36,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 22,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SEN-008",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SEN",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 127000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 39,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 24,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SEN-009",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SEN",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 127000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 8,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 42,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 26,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SEN-010",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SEN",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 127000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 10,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 45,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 28,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-HMI-001",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-HMI",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 2,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 18,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 10,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-HMI-002",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-HMI",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 2.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 21,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 12,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-HMI-003",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-HMI",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 24,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 14,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-HMI-004",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-HMI",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 8,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 27,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 16,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-HMI-005",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-HMI",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 10,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 30,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 18,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-HMI-006",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-HMI",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 33,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 20,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-HMI-007",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-HMI",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 36,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 22,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-HMI-008",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-HMI",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 39,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 24,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-HMI-009",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-HMI",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 8,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 42,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 26,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-HMI-010",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-HMI",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 10,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 45,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 28,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PDU-001",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PDU",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 167000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 2,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 18,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 10,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PDU-002",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PDU",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 167000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 2.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 21,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 12,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PDU-003",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PDU",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 167000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 24,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 14,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PDU-004",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PDU",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 167000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 8,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 27,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 16,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PDU-005",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PDU",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 167000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HS",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 42000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 10,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 30,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 18,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PDU-006",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PDU",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 167000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 33,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 20,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PDU-007",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PDU",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 167000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 36,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 22,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PDU-008",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PDU",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 167000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 39,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 24,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PDU-009",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PDU",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 167000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 8,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 42,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 26,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-PDU-010",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-PDU",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 167000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-HL",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 63000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 10,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 45,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 28,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-ECP-001",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-ECP",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 852000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 670000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 480000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-IO",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 210000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 2,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 53,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 31,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-ECP-002",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-ECP",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 852000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 670000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 480000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-IO",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 210000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 2.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 58,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 34,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-ECP-003",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-ECP",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 852000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 670000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 480000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-IO",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 210000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 63,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 37,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-ECP-004",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-ECP",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 852000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 670000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 480000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-IO",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 210000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 8,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 68,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 40,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-ECP-005",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-ECP",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 852000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 670000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 480000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-IO",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 210000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 10,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 73,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 43,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-ECP-006",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-ECP",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 852000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 670000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 480000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-IO",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 210000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 78,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 46,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-ECP-007",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-ECP",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 852000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 670000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 480000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-IO",
+          "qty": 3,
+          "uom": "Nos",
+          "rate": 210000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 83,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 49,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-ECP-008",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-ECP",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 852000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 670000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 480000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-IO",
+          "qty": 3,
+          "uom": "Nos",
+          "rate": 210000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 88,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 52,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-ECP-009",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-ECP",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 852000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 670000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 480000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-IO",
+          "qty": 3,
+          "uom": "Nos",
+          "rate": 210000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 8,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 93,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 55,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-ECP-010",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-ECP",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 852000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 670000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 480000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-ECP-IO",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 210000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 10,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 98,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 58,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-VFD-001",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-VFD",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1040000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2780000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-IO",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 350000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 2,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 53,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 31,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-VFD-002",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-VFD",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1040000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2780000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-IO",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 350000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 2.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 58,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 34,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-VFD-003",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-VFD",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1040000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2780000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-IO",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 350000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 63,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 37,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-VFD-004",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-VFD",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1040000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2780000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-IO",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 350000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 8,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 68,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 40,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-VFD-005",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-VFD",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1040000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2780000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-IO",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 350000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 10,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 73,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 43,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-VFD-006",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-VFD",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1040000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2780000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-IO",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 350000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 78,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 46,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-VFD-007",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-VFD",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1040000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2780000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-IO",
+          "qty": 3,
+          "uom": "Nos",
+          "rate": 350000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 83,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 49,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-VFD-008",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-VFD",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1040000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2780000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-IO",
+          "qty": 3,
+          "uom": "Nos",
+          "rate": 350000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 88,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 52,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-VFD-009",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-VFD",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1040000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2780000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-IO",
+          "qty": 3,
+          "uom": "Nos",
+          "rate": 350000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 8,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 93,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 55,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-VFD-010",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-VFD",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1212000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS48",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 125000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1040000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2780000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-VFD-IO",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 350000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 10,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-B",
+          "sequence_id": 1,
+          "workstation": "WS07",
+          "time_in_mins": 98,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-B",
+          "sequence_id": 2,
+          "workstation": "WS08",
+          "time_in_mins": 58,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SCM-001",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SCM",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2492000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1420000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 3750000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-IO",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 485000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 2,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 53,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 31,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SCM-002",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SCM",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2492000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1420000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 3750000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-IO",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 485000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 2.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 58,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 34,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SCM-003",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SCM",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2492000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1420000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 3750000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-IO",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 485000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 63,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 37,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SCM-004",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SCM",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2492000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1420000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 3750000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-IO",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 485000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 8,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 68,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 40,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SCM-005",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SCM",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2492000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1420000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 3750000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-IO",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 485000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 10,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 73,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 43,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SCM-006",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SCM",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2492000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1420000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 3750000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-IO",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 485000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 78,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 46,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SCM-007",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SCM",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2492000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1420000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 3750000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-IO",
+          "qty": 3,
+          "uom": "Nos",
+          "rate": 485000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 3.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 83,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 49,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SCM-008",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SCM",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2492000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1420000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 3750000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-IO",
+          "qty": 3,
+          "uom": "Nos",
+          "rate": 485000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 88,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 52,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SCM-009",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SCM",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2492000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1420000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 3750000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-IO",
+          "qty": 3,
+          "uom": "Nos",
+          "rate": 485000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 4.5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 8,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 93,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 55,
+          "hour_rate": 90000
+        }
+      ]
+    },
+    {
+      "header": {
+        "Company": "PT Cakrawala Manufaktur Presisi",
+        "Item to Manufacture": "FG-SCM-010",
+        "Quantity (Output Qty)": 1,
+        "With Operations": 1,
+        "Is Active": 1,
+        "Is Default": 1,
+        "Currency": "IDR",
+        "Conversion Rate": 1,
+        "Default Source Warehouse": "CMP RM - PCMP",
+        "Default Target Warehouse": "CMP FG - PCMP"
+      },
+      "components": [
+        {
+          "item_code": "SA-SCM",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 2492000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 1
+        },
+        {
+          "item_code": "RM-PS24",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 85000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-CAB",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 1420000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-KIT",
+          "qty": 1,
+          "uom": "Nos",
+          "rate": 3750000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCM-IO",
+          "qty": 4,
+          "uom": "Nos",
+          "rate": 485000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-WIRE",
+          "qty": 5,
+          "uom": "Meter",
+          "rate": 9000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 10,
+          "uom": "Nos",
+          "rate": 4000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        },
+        {
+          "item_code": "RM-SCREW",
+          "qty": 6,
+          "uom": "Nos",
+          "rate": 1000,
+          "source_warehouse": "CMP RM - PCMP",
+          "workbook_do_not_explode": 0
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-INTEGRASI-A",
+          "sequence_id": 1,
+          "workstation": "WS03",
+          "time_in_mins": 98,
+          "hour_rate": 120000
+        },
+        {
+          "operation": "OP-UJI-A",
+          "sequence_id": 2,
+          "workstation": "WS04",
+          "time_in_mins": 58,
+          "hour_rate": 90000
+        }
+      ]
+    }
+  ]
+}

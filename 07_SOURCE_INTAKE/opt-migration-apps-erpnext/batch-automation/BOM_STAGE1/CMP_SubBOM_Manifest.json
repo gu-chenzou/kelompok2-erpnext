@@ -1,0 +1,359 @@
+{
+  "site": "frontend",
+  "company": "PT Cakrawala Manufaktur Presisi",
+  "source_workbook": "ERPNext_Cakrawala_Revisi_80_Final(1).xlsx",
+  "sub_boms": [
+    {
+      "item": "SA-PLC",
+      "quantity": 1.0,
+      "company": "PT Cakrawala Manufaktur Presisi",
+      "with_operations": 1,
+      "is_active": 1,
+      "is_default": 1,
+      "currency": "IDR",
+      "conversion_rate": 1.0,
+      "default_source_warehouse": "CMP RM - PCMP",
+      "default_target_warehouse": "CMP RM - PCMP",
+      "components": [
+        {
+          "item_code": "RM-PCB-PLC",
+          "qty": 1.0,
+          "uom": "Nos",
+          "rate": 120000.0,
+          "source_warehouse": "CMP RM - PCMP"
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2.0,
+          "uom": "Nos",
+          "rate": 4000.0,
+          "source_warehouse": "CMP RM - PCMP"
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-PREP-A",
+          "sequence_id": 1,
+          "workstation": "WS01",
+          "time_in_mins": 6.0,
+          "hour_rate": 60000.0
+        },
+        {
+          "operation": "OP-SUB-A",
+          "sequence_id": 2,
+          "workstation": "WS02",
+          "time_in_mins": 12.0,
+          "hour_rate": 90000.0
+        }
+      ]
+    },
+    {
+      "item": "SA-MDR",
+      "quantity": 1.0,
+      "company": "PT Cakrawala Manufaktur Presisi",
+      "with_operations": 1,
+      "is_active": 1,
+      "is_default": 1,
+      "currency": "IDR",
+      "conversion_rate": 1.0,
+      "default_source_warehouse": "CMP RM - PCMP",
+      "default_target_warehouse": "CMP RM - PCMP",
+      "components": [
+        {
+          "item_code": "RM-PCB-MDR",
+          "qty": 1.0,
+          "uom": "Nos",
+          "rate": 160000.0,
+          "source_warehouse": "CMP RM - PCMP"
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2.0,
+          "uom": "Nos",
+          "rate": 4000.0,
+          "source_warehouse": "CMP RM - PCMP"
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-PREP-B",
+          "sequence_id": 1,
+          "workstation": "WS05",
+          "time_in_mins": 6.0,
+          "hour_rate": 60000.0
+        },
+        {
+          "operation": "OP-SUB-B",
+          "sequence_id": 2,
+          "workstation": "WS06",
+          "time_in_mins": 12.0,
+          "hour_rate": 90000.0
+        }
+      ]
+    },
+    {
+      "item": "SA-SEN",
+      "quantity": 1.0,
+      "company": "PT Cakrawala Manufaktur Presisi",
+      "with_operations": 1,
+      "is_active": 1,
+      "is_default": 1,
+      "currency": "IDR",
+      "conversion_rate": 1.0,
+      "default_source_warehouse": "CMP RM - PCMP",
+      "default_target_warehouse": "CMP RM - PCMP",
+      "components": [
+        {
+          "item_code": "RM-PCB-SEN",
+          "qty": 1.0,
+          "uom": "Nos",
+          "rate": 95000.0,
+          "source_warehouse": "CMP RM - PCMP"
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2.0,
+          "uom": "Nos",
+          "rate": 4000.0,
+          "source_warehouse": "CMP RM - PCMP"
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-PREP-A",
+          "sequence_id": 1,
+          "workstation": "WS01",
+          "time_in_mins": 6.0,
+          "hour_rate": 60000.0
+        },
+        {
+          "operation": "OP-SUB-A",
+          "sequence_id": 2,
+          "workstation": "WS02",
+          "time_in_mins": 12.0,
+          "hour_rate": 90000.0
+        }
+      ]
+    },
+    {
+      "item": "SA-HMI",
+      "quantity": 1.0,
+      "company": "PT Cakrawala Manufaktur Presisi",
+      "with_operations": 1,
+      "is_active": 1,
+      "is_default": 1,
+      "currency": "IDR",
+      "conversion_rate": 1.0,
+      "default_source_warehouse": "CMP RM - PCMP",
+      "default_target_warehouse": "CMP RM - PCMP",
+      "components": [
+        {
+          "item_code": "RM-PCB-HMI",
+          "qty": 1.0,
+          "uom": "Nos",
+          "rate": 180000.0,
+          "source_warehouse": "CMP RM - PCMP"
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2.0,
+          "uom": "Nos",
+          "rate": 4000.0,
+          "source_warehouse": "CMP RM - PCMP"
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-PREP-A",
+          "sequence_id": 1,
+          "workstation": "WS01",
+          "time_in_mins": 6.0,
+          "hour_rate": 60000.0
+        },
+        {
+          "operation": "OP-SUB-A",
+          "sequence_id": 2,
+          "workstation": "WS02",
+          "time_in_mins": 12.0,
+          "hour_rate": 90000.0
+        }
+      ]
+    },
+    {
+      "item": "SA-PDU",
+      "quantity": 1.0,
+      "company": "PT Cakrawala Manufaktur Presisi",
+      "with_operations": 1,
+      "is_active": 1,
+      "is_default": 1,
+      "currency": "IDR",
+      "conversion_rate": 1.0,
+      "default_source_warehouse": "CMP RM - PCMP",
+      "default_target_warehouse": "CMP RM - PCMP",
+      "components": [
+        {
+          "item_code": "RM-PCB-PDU",
+          "qty": 1.0,
+          "uom": "Nos",
+          "rate": 135000.0,
+          "source_warehouse": "CMP RM - PCMP"
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2.0,
+          "uom": "Nos",
+          "rate": 4000.0,
+          "source_warehouse": "CMP RM - PCMP"
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-PREP-B",
+          "sequence_id": 1,
+          "workstation": "WS05",
+          "time_in_mins": 6.0,
+          "hour_rate": 60000.0
+        },
+        {
+          "operation": "OP-SUB-B",
+          "sequence_id": 2,
+          "workstation": "WS06",
+          "time_in_mins": 12.0,
+          "hour_rate": 90000.0
+        }
+      ]
+    },
+    {
+      "item": "SA-ECP",
+      "quantity": 1.0,
+      "company": "PT Cakrawala Manufaktur Presisi",
+      "with_operations": 1,
+      "is_active": 1,
+      "is_default": 1,
+      "currency": "IDR",
+      "conversion_rate": 1.0,
+      "default_source_warehouse": "CMP RM - PCMP",
+      "default_target_warehouse": "CMP RM - PCMP",
+      "components": [
+        {
+          "item_code": "RM-PCB-ECP",
+          "qty": 1.0,
+          "uom": "Nos",
+          "rate": 820000.0,
+          "source_warehouse": "CMP RM - PCMP"
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2.0,
+          "uom": "Nos",
+          "rate": 4000.0,
+          "source_warehouse": "CMP RM - PCMP"
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-PREP-A",
+          "sequence_id": 1,
+          "workstation": "WS01",
+          "time_in_mins": 6.0,
+          "hour_rate": 60000.0
+        },
+        {
+          "operation": "OP-SUB-A",
+          "sequence_id": 2,
+          "workstation": "WS02",
+          "time_in_mins": 12.0,
+          "hour_rate": 90000.0
+        }
+      ]
+    },
+    {
+      "item": "SA-VFD",
+      "quantity": 1.0,
+      "company": "PT Cakrawala Manufaktur Presisi",
+      "with_operations": 1,
+      "is_active": 1,
+      "is_default": 1,
+      "currency": "IDR",
+      "conversion_rate": 1.0,
+      "default_source_warehouse": "CMP RM - PCMP",
+      "default_target_warehouse": "CMP RM - PCMP",
+      "components": [
+        {
+          "item_code": "RM-PCB-VFD",
+          "qty": 1.0,
+          "uom": "Nos",
+          "rate": 1180000.0,
+          "source_warehouse": "CMP RM - PCMP"
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2.0,
+          "uom": "Nos",
+          "rate": 4000.0,
+          "source_warehouse": "CMP RM - PCMP"
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-PREP-B",
+          "sequence_id": 1,
+          "workstation": "WS05",
+          "time_in_mins": 6.0,
+          "hour_rate": 60000.0
+        },
+        {
+          "operation": "OP-SUB-B",
+          "sequence_id": 2,
+          "workstation": "WS06",
+          "time_in_mins": 12.0,
+          "hour_rate": 90000.0
+        }
+      ]
+    },
+    {
+      "item": "SA-SCM",
+      "quantity": 1.0,
+      "company": "PT Cakrawala Manufaktur Presisi",
+      "with_operations": 1,
+      "is_active": 1,
+      "is_default": 1,
+      "currency": "IDR",
+      "conversion_rate": 1.0,
+      "default_source_warehouse": "CMP RM - PCMP",
+      "default_target_warehouse": "CMP RM - PCMP",
+      "components": [
+        {
+          "item_code": "RM-PCB-SCM",
+          "qty": 1.0,
+          "uom": "Nos",
+          "rate": 2460000.0,
+          "source_warehouse": "CMP RM - PCMP"
+        },
+        {
+          "item_code": "RM-TERM",
+          "qty": 2.0,
+          "uom": "Nos",
+          "rate": 4000.0,
+          "source_warehouse": "CMP RM - PCMP"
+        }
+      ],
+      "operations": [
+        {
+          "operation": "OP-PREP-A",
+          "sequence_id": 1,
+          "workstation": "WS01",
+          "time_in_mins": 6.0,
+          "hour_rate": 60000.0
+        },
+        {
+          "operation": "OP-SUB-A",
+          "sequence_id": 2,
+          "workstation": "WS02",
+          "time_in_mins": 12.0,
+          "hour_rate": 90000.0
+        }
+      ]
+    }
+  ]
+}

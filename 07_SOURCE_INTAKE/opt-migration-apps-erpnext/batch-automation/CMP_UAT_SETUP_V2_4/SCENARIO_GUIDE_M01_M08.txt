@@ -1,0 +1,127 @@
+PANDUAN SKENARIO UAT M01-M08
+Jangan menandai PASS sebelum transaksi benar-benar diuji.
+
+MASTER
+Company: PT Cakrawala Manufaktur Presisi
+Customer M01/M02/M08: PT Tirta Investama (sudah ada)
+Supplier M02: PT Sirkuit Nusa Simulasi (sudah ada)
+Harga FG-ECP-004: CMP Selling = Rp5.400.000/Nos
+Gudang UAT dan nama BOM: lihat result.json.
+Pilih BOM UAT, bukan BOM default historis.
+
+M01 + M02 + M08 — SATU RANGKAIAN ORDER PT TIRTA INVESTAMA
+Narasi:
+"PT Tirta Investama memesan dua unit panel kontrol pompa. Saat PPIC menyusun kebutuhan produksi, sistem mendeteksi satu komponen PCB khusus belum tersedia. Tim memenuhi material tersebut, lalu produksi dilanjutkan sampai QC, pengiriman, dan penagihan."
+
+1. Sales Order
+   - Customer: PT Tirta Investama
+   - Item: FG-ECP-004
+   - Qty: 2 Nos
+   - Price List: CMP Selling
+   - Rate: Rp5.400.000/Nos
+   - Total: Rp10.800.000
+   - Warehouse: CMP UAT ECP FG - PCMP
+   - BOM: pilih UAT BOM key ECP_FG dari result.json
+   - Save dan Submit.
+
+2. M01 — Pesanan memicu produksi
+   - Buat Production Plan dari Sales Order.
+   - Pastikan FG-ECP-004 terbaca sebagai demand.
+   - Pastikan BOM UAT ECP_FG dipakai.
+   - Buat Work Order qty 2.
+   - Bukti: Sales Order, Production Plan, Work Order saling terhubung.
+
+3. M02 — Material kurang terlihat sebelum produksi
+   - Lihat Material Requirement / projected quantity dari Production Plan.
+   - RM-PCB-ECP-UAT sengaja memiliki stok awal 0 pada CMP UAT ECP RM.
+   - Pastikan shortage muncul sebelum Work Order diproses.
+   - Buat Material Request untuk RM-PCB-ECP-UAT qty 2.
+   - Supplier: PT Sirkuit Nusa Simulasi.
+   - Gunakan CMP UAT Buying; rate berasal dari harga beli RM-PCB-ECP.
+   - Buat Purchase Order, lalu Purchase Receipt ke CMP UAT ECP RM.
+   - Refresh kebutuhan material; shortage harus hilang.
+   - Bukti: shortage sebelum penerimaan dan saldo setelah Purchase Receipt.
+
+4. Produksi + QC
+   - Lanjutkan Work Order qty 2.
+   - Transfer material ke WIP sesuai proses ERPNext.
+   - Buat Job Card dan catat operasi.
+   - Selesaikan produksi.
+   - Buat Quality Inspection menggunakan CMP UAT QC ECP.
+   - Hasil: Accepted.
+   - Target gudang hasil: CMP UAT ECP FG.
+
+5. M08 — Traceability biaya, stok, pengiriman, invoice, margin
+   - Buat Delivery Note dari Sales Order.
+   - Ambil barang dari CMP UAT ECP FG.
+   - Submit Delivery Note.
+   - Buat Sales Invoice dari Sales Order/Delivery Note.
+   - Submit Sales Invoice.
+   - Telusuri Sales Order -> Production Plan -> Work Order -> Stock Entry -> QC -> Delivery Note -> Sales Invoice.
+   - Bukti: nilai penjualan Rp10.800.000, stok berkurang, biaya produksi dan margin dapat ditelusuri.
+
+M03 — DUA PESANAN BEREBUT WORKSTATION
+Narasi:
+"PPIC menerima dua pesanan berbeda yang sama-sama membutuhkan proses integrasi dan pengujian pada workstation yang sama. Ketika dua Work Order dijadwalkan pada slot yang bertabrakan, salah satunya harus dijadwalkan ulang."
+- Gunakan FG-PLC-001 dan FG-HMI-001, masing-masing qty 1.
+- Buat dua Sales Order/Production Plan/Work Order terpisah.
+- Pilih BOM UAT PLC_FG dan HMI_FG.
+- BOM UAT mengarahkan operasi Integrasi ke WS03 dan Uji ke WS04; BOM asli tidak diubah.
+- Jadwalkan Job Card pada tanggal/jam yang sama.
+- Tunjukkan konflik jadwal, kemudian geser salah satu Job Card ke slot berikutnya.
+- Bukti: jadwal awal bertabrakan, jadwal revisi tidak bertabrakan, workstation yang dipakai.
+
+M04 — APPROVAL REVISI BOM
+Narasi:
+"Engineering mengusulkan penambahan panjang kabel untuk memberi ruang instalasi yang lebih aman. Perubahan tidak boleh langsung dilakukan sebelum diperiksa dan disetujui."
+- Buka draft CMP UAT BOM Change Request yang dibuat otomatis.
+- Maker: cmp.uat.maker@example.com.
+- Target BOM: UAT BOM ECP_FG.
+- Perubahan: RM-WIRE dari 3,5 m menjadi 4,0 m.
+- Dampak biaya: 0,5 m x Rp9.000 = Rp4.500 per unit.
+- Maker klik Submit for Approval.
+- Buka tab/browser kedua sebagai Checker: cmp.uat.checker@example.com.
+- Checker periksa alasan dan dampak, lalu klik Approve.
+- Setelah Approved, buat versi BOM baru dari UAT BOM ECP_FG (jangan mengubah BOM default historis).
+- Ubah qty RM-WIRE menjadi 4,0 m, beri penanda revisi baru, submit.
+- Bukti: request draft, pending approval, approved, BOM lama dan BOM revisi.
+
+M05 — KONSUMSI AKTUAL MELEBIHI BOM
+Narasi:
+"Pada satu Work Order, pemakaian kabel aktual lebih tinggi daripada standar BOM karena kebutuhan routing di lapangan."
+- Gunakan FG-PLC-001 dengan BOM UAT PLC_FG.
+- Buat Work Order qty 1.
+- Catat kebutuhan standar RM-WIRE dari BOM.
+- Saat pencatatan material/Stock Entry, konsumsi RM-WIRE lebih 0,5 Meter dari standar.
+- Submit transaksi konsumsi.
+- Bandingkan required quantity, transferred/consumed quantity, dan nilai variance.
+- Bukti: BOM standard vs actual consumption dan nilai biaya selisih.
+
+M06 — QC REJECT, KARANTINA, SCRAP
+Narasi:
+"Produk selesai dirakit tetapi gagal pada uji fungsi. Produk tidak boleh masuk gudang barang jadi yang siap dikirim."
+- Gunakan FG-HMI-001 dengan BOM UAT HMI_FG.
+- Buat Work Order qty 1 dan selesaikan produksi.
+- Buat Quality Inspection dengan template CMP UAT QC HMI.
+- Tandai parameter uji fungsi sebagai Rejected.
+- Tempatkan/transfer produk ke CMP UAT HMI Karantina - PCMP.
+- Keputusan skenario: SCRAP (bukan rework).
+- Buat Stock Entry Material Transfer dari Karantina ke CMP UAT Scrap - PCMP.
+- Bukti: Quality Inspection Rejected, saldo Karantina, saldo Scrap, produk tidak tersedia untuk Delivery Note.
+
+M07 — PRODUKSI SELESAI SEBAGIAN
+Narasi:
+"Work Order dibuat untuk tiga unit, tetapi pada akhir shift hanya dua unit yang selesai. Sistem harus tetap menunjukkan sisa pekerjaan."
+- Gunakan FG-PLC-001 dengan BOM UAT PLC_FG.
+- Buat Work Order qty 3.
+- Jalankan operasi sesuai urutan.
+- Buat Manufacture Stock Entry untuk hasil 2 unit saja.
+- Jangan menutup Work Order secara manual.
+- Pastikan produced_qty = 2 dan sisa qty = 1.
+- Bukti: Work Order masih memiliki outstanding quantity 1.
+
+CATATAN
+- M01/M02/M08 adalah satu Sales Order yang sama.
+- M03-M07 adalah transaksi uji terpisah.
+- Jangan gunakan BOM default historis untuk pengujian UAT.
+- Dashboard tidak dibahas di panduan ini.
