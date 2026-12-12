@@ -1,0 +1,798 @@
+#!/usr/bin/env bash
+# PT Cakrawala Manufaktur Presisi — UAT setup M01–M08
+# ERPNext v16 | Site frontend
+# Workbook source: ERPNext_Cakrawala_Revisi_80_Final.xlsx
+# Latest agreed override: M01+M02+M08 = one PT Tirta Investama SO,
+# FG-ECP-004 x2 @ IDR 5,400,000. M03–M07 follow workbook test cases.
+# Historical transactions are not edited, cancelled, deleted, or migrated.
+set -Eeuo pipefail
+
+SITE="frontend"
+APP_DIR="/opt/migration/apps/erpnext"
+BACKUP_ROOT="/root/backups/cmp-uat"
+STAMP="$(date +%Y%m%d_%H%M%S)"
+BACKUP_DIR="${BACKUP_ROOT}/${STAMP}"
+PY_HOST="/tmp/cmp_uat_setup_${STAMP}.py"
+LOG_FILE="${BACKUP_DIR}/setup.log"
+
+fail(){ echo "[FATAL] $*" >&2; exit 1; }
+info(){ echo -e "\n[$(date '+%H:%M:%S')] $*"; }
+
+[[ $EUID -eq 0 ]] || fail "Jalankan sebagai root."
+command -v docker >/dev/null 2>&1 || fail "Docker tidak ditemukan."
+[[ -f "${APP_DIR}/docker-compose.yml" ]] || fail "Compose ERPNext tidak ditemukan: ${APP_DIR}"
+
+COMPOSE=(docker compose -p erpnext -f "${APP_DIR}/docker-compose.yml")
+[[ -f "${APP_DIR}/docker-compose.override.yml" ]] && COMPOSE+=(-f "${APP_DIR}/docker-compose.override.yml")
+BACKEND="$("${COMPOSE[@]}" ps -q backend | head -n1)"
+[[ -n "${BACKEND}" ]] || fail "Service backend project erpnext tidak ditemukan."
+[[ "$(docker inspect -f '{{.State.Running}}' "${BACKEND}")" == "true" ]] || fail "Container backend tidak running."
+
+docker exec "${BACKEND}" test -d "/home/frappe/frappe-bench/sites/${SITE}" || fail "Site ${SITE} tidak ditemukan."
+docker exec "${BACKEND}" bash -lc "cd /home/frappe/frappe-bench && bench --site ${SITE} list-apps" | grep -q '^erpnext' || fail "ERPNext app tidak terdeteksi pada site ${SITE}."
+
+mkdir -p "${BACKUP_DIR}"
+chmod 700 "${BACKUP_DIR}"
+
+echo "============================================================"
+echo " CMP UAT SETUP M01–M08 | SITE ${SITE}"
+echo "============================================================"
+echo "Sumber: ERPNext_Cakrawala_Revisi_80_Final.xlsx"
+echo "Override yang disepakati: M01+M02+M08 satu SO PT Tirta Investama"
+echo "Produk: FG-ECP-004 | Qty 2 | IDR 5.400.000/unit"
+echo "M03–M07: FG-PLC-001 dan FG-HMI-001 sesuai workbook"
+echo
+echo "Yang disiapkan: backup, gudang UAT, item lot UAT, BOM UAT, stok buffer 3x,"
+echo "QC, akun biaya, role/user Maker-Checker, dan validasi akhir."
+echo "Tidak membuat SO/PO/WO/PR/DN/SI. Tidak mengubah transaksi historis."
+echo
+echo "PERINGATAN: script memperbarui default akun Company dan kewajiban QC"
+echo "pengiriman FG-ECP-004 sesuai workbook. Default warehouse Company tidak diubah."
+echo
+read -r -p "Ketik APPLY untuk backup dan menyiapkan environment: " CONFIRM
+[[ "${CONFIRM}" == "APPLY" ]] || fail "Dibatalkan. Tidak ada perubahan."
+
+info "Backup site frontend"
+docker exec "${BACKEND}" bash -lc "cd /home/frappe/frappe-bench && bench --site ${SITE} backup --with-files" 2>&1 | tee "${LOG_FILE}"
+docker cp "${BACKEND}:/home/frappe/frappe-bench/sites/${SITE}/private/backups" "${BACKUP_DIR}/" >/dev/null 2>&1 || fail "Backup belum berhasil disalin ke host."
+[[ -d "${BACKUP_DIR}/backups" ]] || fail "Folder backup site tidak ditemukan di host."
+
+cat > "${PY_HOST}" <<'PYCODE'
+import frappe, json, os, traceback, secrets, string
+from frappe.utils import flt, nowdate, nowtime
+
+SITE = "frontend"
+COMPANY = "PT Cakrawala Manufaktur Presisi"
+WORKBOOK_SHA256 = "3b553e937d72dcf4c94193ccdd1bd4ac03be970aad5f07264532ce05896e1777"
+PARENT_WH = "All Warehouses - PCMP"
+STOCK_ACCOUNT = "1141.000 - Persediaan Barang - PCMP"
+OPENING_ACCOUNT = "1171.000 - Pembukaan sementara - PCMP"
+COST_CENTER = "Main - PCMP"
+BUYING_PRICE_LIST = "CMP Buying"
+SELLING_PRICE_LIST = "CMP Selling"
+CURRENCY = "IDR"
+REPORT = "/tmp/CMP_UAT_SETUP_RESULT.json"
+CREDS = "/tmp/CMP_UAT_Credentials.txt"
+SUCCESS = "/tmp/CMP_UAT_SETUP_SUCCESS"
+
+# Workbook-derived rates (IDR)
+RATES = {
+    "RM-PCB-PLC":120000, "RM-PCB-HMI":180000, "RM-PCB-ECP":820000,
+    "RM-PS24":85000, "RM-HS":42000, "RM-WIRE":9000,
+    "RM-TERM":4000, "RM-SCREW":1000,
+    "RM-ECP-CAB":670000, "RM-ECP-KIT":480000, "RM-ECP-IO":210000,
+}
+
+# Three-times aggregate buffer for workbook M03–M07.
+OPS_STOCK = {
+    "RM-PCB-PLC":39, "RM-PCB-HMI":3, "RM-PS24":42, "RM-HS":42,
+    "RM-WIRE":90, "RM-TERM":168, "RM-SCREW":168,
+}
+# M01/M02/M08 unified ECP order: two FG-ECP-004 units.
+# Deliberate shortages: PCB lot 0 (need 2), PSU 1 (need 2).
+# Other materials have >=3x the two-unit BOM requirement.
+MAIN_STOCK = {
+    "RM-PS24":1, "RM-ECP-CAB":6, "RM-ECP-KIT":6,
+    "RM-ECP-IO":12, "RM-WIRE":21, "RM-TERM":60, "RM-SCREW":24,
+}
+
+ROLE_USERS = [
+    ("CMP Engineering", "cmp.uji1@example.invalid", "CMP Uji 1"),
+    ("CMP Engineering Approver", "cmp.uji2@example.invalid", "CMP Uji 2"),
+    ("CMP Buyer", "cmp.uji3@example.invalid", "CMP Uji 3"),
+    ("CMP Purchase Approver", "cmp.uji4@example.invalid", "CMP Uji 4"),
+    ("CMP Inspector", "cmp.uji5@example.invalid", "CMP Uji 5"),
+    ("CMP QA Approver", "cmp.uji6@example.invalid", "CMP Uji 6"),
+    ("CMP Warehouse", "cmp.uji7@example.invalid", "CMP Uji 7"),
+    ("CMP Stock Approver", "cmp.uji8@example.invalid", "CMP Uji 8"),
+    ("CMP Billing", "cmp.uji9@example.invalid", "CMP Uji 9"),
+    ("CMP Finance Approver", "cmp.uji10@example.invalid", "CMP Uji 10"),
+]
+
+WH = {
+    "root":"CMP UAT - PCMP",
+    "main_rm":"CMP UAT Main RM - PCMP", "main_wip":"CMP UAT Main WIP - PCMP",
+    "main_fg":"CMP UAT Main FG - PCMP", "main_quarantine":"CMP UAT Main Karantina - PCMP",
+    "main_scrap":"CMP UAT Main Scrap - PCMP",
+    "ops_rm":"CMP UAT Ops RM - PCMP", "ops_wip":"CMP UAT Ops WIP - PCMP",
+    "ops_fg":"CMP UAT Ops FG - PCMP", "ops_quarantine":"CMP UAT Ops Karantina - PCMP",
+    "ops_scrap":"CMP UAT Ops Scrap - PCMP",
+}
+
+created = {"warehouses":[], "items":[], "boms":{}, "stock":{}, "roles":[], "users":[], "maker_checker_permissions":[], "account_updates":[], "global_updates":[]}
+credentials = []
+
+
+def say(s): print("[CMP-UAT] " + str(s))
+def require(dt, name):
+    if not frappe.db.exists(dt, name): raise Exception("Master wajib tidak ditemukan: %s / %s" % (dt, name))
+def hasfield(dt, field): return frappe.get_meta(dt).has_field(field)
+def close(a,b,tol=1.0): return abs(flt(a)-flt(b)) <= tol
+
+def assert_item(code):
+    require("Item", code)
+    d=frappe.get_doc("Item", code)
+    if int(d.disabled or 0): raise Exception("Item disabled: "+code)
+    if int(d.is_stock_item or 0)!=1: raise Exception("Item bukan stock item: "+code)
+    return d
+
+def ensure_custom_field(dt, fieldname, label, fieldtype, insert_after="company", default=None):
+    name=dt+"-"+fieldname
+    if frappe.db.exists("Custom Field", name):
+        d=frappe.get_doc("Custom Field", name)
+        if d.fieldtype != fieldtype: raise Exception("Custom Field konflik: "+name)
+        return name
+    if not hasfield(dt, insert_after): insert_after=None
+    d=frappe.new_doc("Custom Field")
+    d.dt=dt; d.fieldname=fieldname; d.label=label; d.fieldtype=fieldtype
+    if insert_after: d.insert_after=insert_after
+    if default is not None: d.default=str(default)
+    d.hidden=0; d.no_copy=1 if fieldname=="custom_cmp_uat" else 0
+    d.insert(ignore_permissions=True)
+    frappe.clear_cache(doctype=dt)
+    return d.name
+
+def ensure_account(name, parent, account_type):
+    if frappe.db.exists("Account", name): return name
+    d=frappe.new_doc("Account")
+    d.account_name=name.replace(" - PCMP", "")
+    d.company=COMPANY; d.parent_account=parent; d.is_group=0
+    d.root_type="Expense"; d.report_type="Profit and Loss"
+    d.account_type=account_type; d.account_currency=CURRENCY
+    d.insert(ignore_permissions=True)
+    if d.name != name:
+        raise Exception("Account autoname berbeda. Expected %s got %s" % (name,d.name))
+    return d.name
+
+def ensure_warehouse(name, parent, is_group=0):
+    if frappe.db.exists("Warehouse", name):
+        d=frappe.get_doc("Warehouse",name)
+        if d.company!=COMPANY or d.parent_warehouse!=parent or int(d.is_group or 0)!=int(is_group):
+            raise Exception("Warehouse existing memiliki struktur berbeda: "+name)
+        if not is_group and hasfield("Warehouse","account") and d.account and d.account!=STOCK_ACCOUNT:
+            raise Exception("Warehouse account berbeda: "+name)
+        if not is_group and hasfield("Warehouse","account") and not d.account:
+            d.account=STOCK_ACCOUNT; d.save(ignore_permissions=True)
+        return name
+    d=frappe.new_doc("Warehouse")
+    d.warehouse_name=name.replace(" - PCMP", "")
+    d.company=COMPANY; d.parent_warehouse=parent; d.is_group=int(is_group)
+    if not is_group and hasfield("Warehouse","account"): d.account=STOCK_ACCOUNT
+    d.insert(ignore_permissions=True)
+    if d.name!=name: raise Exception("Warehouse autoname berbeda: %s != %s"%(d.name,name))
+    created["warehouses"].append(name)
+    return name
+
+def ensure_qi_parameter(name):
+    if frappe.db.exists("Quality Inspection Parameter", name): return name
+    d=frappe.new_doc("Quality Inspection Parameter")
+    d.parameter=name
+    d.insert(ignore_permissions=True)
+    return name
+
+def ensure_qit(name, parameter, minimum, maximum):
+    ensure_qi_parameter(parameter)
+    if frappe.db.exists("Quality Inspection Template", name):
+        d=frappe.get_doc("Quality Inspection Template",name)
+        rows=[r for r in d.item_quality_inspection_parameter if r.specification==parameter]
+        if not rows or not close(rows[0].min_value,minimum,0.001) or not close(rows[0].max_value,maximum,0.001):
+            raise Exception("Quality Inspection Template existing berbeda: "+name)
+        return name
+    d=frappe.new_doc("Quality Inspection Template")
+    d.quality_inspection_template_name=name
+    d.append("item_quality_inspection_parameter",{
+        "specification":parameter,"numeric":1,"min_value":minimum,"max_value":maximum
+    })
+    d.insert(ignore_permissions=True)
+    return d.name
+
+def ensure_item_ecp_uat(default_wh):
+    code="RM-PCB-ECP-UAT"
+    if frappe.db.exists("Item",code):
+        d=frappe.get_doc("Item",code)
+        expected=(int(d.has_batch_no or 0)==1 and int(d.create_new_batch or 0)==1
+                  and int(d.inspection_required_before_purchase or 0)==1
+                  and d.quality_inspection_template=="CMP PCB Incoming")
+        if not expected: raise Exception("Item UAT existing tidak sesuai: "+code)
+        return code
+    base=assert_item("RM-PCB-ECP")
+    d=frappe.new_doc("Item")
+    d.item_code=code; d.item_name="PCB Panel kontrol pompa - UAT"
+    d.item_group=base.item_group; d.stock_uom=base.stock_uom
+    d.is_stock_item=1; d.is_purchase_item=1; d.is_sales_item=0
+    d.include_item_in_manufacturing=1
+    d.has_batch_no=1; d.create_new_batch=1; d.batch_number_series="CMP-ECP-UAT-.#####"
+    d.inspection_required_before_purchase=1; d.inspection_required_before_delivery=0
+    d.quality_inspection_template="CMP PCB Incoming"
+    if hasfield("Item","item_defaults"):
+        d.append("item_defaults",{"company":COMPANY,"default_warehouse":default_wh})
+    if hasfield("Item","supplier_items"):
+        d.append("supplier_items",{"supplier":"PT Sirkuit Nusa Simulasi","supplier_part_no":"SIM-RM-PCB-ECP-UAT"})
+    d.insert(ignore_permissions=True)
+    created["items"].append(code)
+    return code
+
+def ensure_item_price(item, rate, uom="Nos"):
+    filters={"item_code":item,"price_list":BUYING_PRICE_LIST,"buying":1,"uom":uom}
+    names=frappe.get_all("Item Price",filters=filters,pluck="name",limit=1)
+    if names:
+        current=flt(frappe.db.get_value("Item Price",names[0],"price_list_rate"))
+        if not close(current,rate,0.01): raise Exception("Item Price mismatch %s: %s != %s"%(item,current,rate))
+        return names[0]
+    d=frappe.new_doc("Item Price")
+    d.item_code=item; d.price_list=BUYING_PRICE_LIST; d.price_list_rate=rate
+    d.currency=CURRENCY; d.uom=uom; d.buying=1; d.selling=0; d.valid_from=nowdate()
+    d.insert(ignore_permissions=True)
+    return d.name
+
+def ensure_batch(item, batch_id):
+    if frappe.db.exists("Batch", batch_id):
+        if frappe.db.get_value("Batch",batch_id,"item")!=item:
+            raise Exception("Batch ID sudah dipakai item lain: "+batch_id)
+        return batch_id
+    meta=frappe.get_meta("Batch")
+    if not meta.has_field("item") or not meta.has_field("batch_id"):
+        raise Exception("Schema Batch tidak sesuai untuk opening lot.")
+    d=frappe.new_doc("Batch"); d.item=item; d.batch_id=batch_id
+    if meta.has_field("manufacturing_date"): d.manufacturing_date=nowdate()
+    d.insert(ignore_permissions=True)
+    return d.name
+
+def actual_qty(item, warehouse):
+    return flt(frappe.db.get_value("Bin",{"item_code":item,"warehouse":warehouse},"actual_qty") or 0)
+
+def has_sle(item, warehouse):
+    return bool(frappe.db.exists("Stock Ledger Entry",{"item_code":item,"warehouse":warehouse,"is_cancelled":0}))
+
+def seed_stock(warehouse, targets, rates, batch_map=None):
+    batch_map=batch_map or {}
+    pending=[]
+    for item,qty in targets.items():
+        cur=actual_qty(item,warehouse)
+        if has_sle(item,warehouse):
+            if not close(cur,qty,0.0001):
+                raise Exception("Stok UAT sudah memiliki ledger dan berbeda; tidak disentuh: %s/%s actual=%s target=%s"%(item,warehouse,cur,qty))
+            continue
+        if close(qty,0): continue
+        pending.append((item,qty,rates[item],batch_map.get(item)))
+    if not pending:
+        say("Opening stock sudah sesuai: "+warehouse)
+        return
+    rec=frappe.new_doc("Stock Reconciliation")
+    rec.company=COMPANY; rec.purpose="Opening Stock"
+    rec.posting_date=nowdate(); rec.posting_time=nowtime()
+    if hasfield("Stock Reconciliation","set_posting_time"): rec.set_posting_time=1
+    if hasfield("Stock Reconciliation","cost_center"): rec.cost_center=COST_CENTER
+    if hasfield("Stock Reconciliation","expense_account"): rec.expense_account=OPENING_ACCOUNT
+    elif hasfield("Stock Reconciliation","difference_account"): rec.difference_account=OPENING_ACCOUNT
+    else: raise Exception("Stock Reconciliation tidak memiliki akun selisih/opening.")
+    for item,qty,rate,batch in pending:
+        row=rec.append("items",{"item_code":item,"warehouse":warehouse,"qty":qty,"valuation_rate":rate})
+        if batch:
+            if not hasfield("Stock Reconciliation Item","batch_no") or not hasfield("Stock Reconciliation Item","use_serial_batch_fields"):
+                raise Exception("Stock Reconciliation Item tidak memiliki batch_no/use_serial_batch_fields.")
+            row.batch_no=batch
+            row.use_serial_batch_fields=1
+    rec.insert(ignore_permissions=True); rec.submit()
+    for item,qty,rate,batch in pending:
+        if not close(actual_qty(item,warehouse),qty,0.0001):
+            raise Exception("Stock Reconciliation tidak menghasilkan saldo target: %s/%s"%(item,warehouse))
+    created["stock"][warehouse]={x[0]:x[1] for x in pending}
+    say("Opening stock submitted %s (%s item)"%(rec.name,len(pending)))
+
+def seed_batch_opening_stock(item,qty,rate,warehouse,batch):
+    cur=actual_qty(item,warehouse)
+    if has_sle(item,warehouse):
+        if not close(cur,qty,0.0001):
+            raise Exception("Batch opening ledger sudah ada dan saldonya berbeda: %s/%s actual=%s target=%s"%(item,warehouse,cur,qty))
+        say("Batch opening stock sudah sesuai: %s/%s"%(item,warehouse))
+        return
+    if not close(cur,0,0.0001):
+        raise Exception("Ada saldo tanpa ledger pada batch opening: %s/%s"%(item,warehouse))
+    meta=frappe.get_meta("Stock Entry")
+    rowmeta=frappe.get_meta("Stock Entry Detail")
+    for f in ["is_opening","purpose","items"]:
+        if not meta.has_field(f): raise Exception("Stock Entry tidak memiliki field wajib opening: "+f)
+    for f in ["item_code","qty","t_warehouse","basic_rate","batch_no","use_serial_batch_fields"]:
+        if not rowmeta.has_field(f): raise Exception("Stock Entry Detail tidak memiliki field wajib: "+f)
+    d=frappe.new_doc("Stock Entry")
+    d.company=COMPANY; d.purpose="Material Receipt"; d.is_opening="Yes"
+    if meta.has_field("stock_entry_type") and frappe.db.exists("Stock Entry Type","Material Receipt"):
+        d.stock_entry_type="Material Receipt"
+    if meta.has_field("to_warehouse"): d.to_warehouse=warehouse
+    if meta.has_field("set_posting_time"): d.set_posting_time=1
+    if meta.has_field("posting_date"): d.posting_date=nowdate()
+    if meta.has_field("posting_time"): d.posting_time=nowtime()
+    if hasfield("Stock Entry","custom_cmp_uat"): d.custom_cmp_uat=1
+    r=d.append("items",{})
+    r.item_code=item; r.qty=qty; r.t_warehouse=warehouse; r.basic_rate=rate
+    r.batch_no=batch; r.use_serial_batch_fields=1
+    d.insert(ignore_permissions=True); d.submit()
+    if not close(actual_qty(item,warehouse),qty,0.0001):
+        raise Exception("Stock Entry opening batch tidak menghasilkan saldo target: "+item)
+    created["stock"].setdefault(warehouse,{})[item]=qty
+    say("Opening batch Stock Entry submitted %s (%s x %s)"%(d.name,qty,item))
+
+def ensure_bom(key,item,source,target,components,operations,expected_cost,submit=True):
+    existing=frappe.db.get_value("BOM",{"custom_cmp_uat_key":key},"name")
+    if existing:
+        d=frappe.get_doc("BOM",existing)
+        if d.item!=item or d.default_source_warehouse!=source or d.default_target_warehouse!=target:
+            raise Exception("BOM key existing tetapi identitas berbeda: "+key)
+        if submit and d.docstatus!=1: raise Exception("BOM UAT existing belum submitted: "+existing)
+        if not submit and d.docstatus!=0: raise Exception("BOM draft M04 sudah bukan draft: "+existing)
+        if submit and not close(d.total_cost,expected_cost,2):
+            raise Exception("Cost BOM UAT existing berbeda %s: %s != %s"%(key,d.total_cost,expected_cost))
+        return existing
+    d=frappe.new_doc("BOM")
+    d.company=COMPANY; d.item=item; d.quantity=1
+    d.with_operations=1; d.is_active=1; d.is_default=0
+    d.currency=CURRENCY; d.conversion_rate=1
+    d.default_source_warehouse=source; d.default_target_warehouse=target
+    d.rm_cost_as_per="Price List"; d.buying_price_list=BUYING_PRICE_LIST
+    if hasfield("BOM","set_rate_of_sub_assembly_item_based_on_bom"):
+        d.set_rate_of_sub_assembly_item_based_on_bom=1
+    d.custom_cmp_uat=1; d.custom_cmp_uat_key=key
+    for x in components:
+        row=d.append("items",{})
+        row.item_code=x["item"]; row.qty=x["qty"]; row.uom=x["uom"]
+        row.rate=x["rate"]; row.source_warehouse=source
+        if x.get("bom_no"):
+            row.bom_no=x["bom_no"]; row.do_not_explode=0
+    for x in operations:
+        row=d.append("operations",{})
+        row.operation=x["operation"]; row.sequence_id=x["sequence"]
+        row.workstation=x["workstation"]; row.time_in_mins=x["minutes"]
+        row.hour_rate=x["rate"]
+    d.insert(ignore_permissions=True)
+    if submit:
+        d.submit(); d.reload()
+        if d.docstatus!=1 or int(d.is_active or 0)!=1 or int(d.is_default or 0)!=0:
+            raise Exception("BOM UAT tidak submitted/aktif/non-default: "+key)
+        if not close(d.total_cost,expected_cost,2):
+            raise Exception("Cost BOM UAT tidak cocok workbook %s: ERPNext=%s expected=%s"%(key,d.total_cost,expected_cost))
+    created["boms"][key]={"name":d.name,"docstatus":d.docstatus,"total_cost":flt(d.total_cost)}
+    say("BOM %s => %s (%s)"%(key,d.name,"SUBMITTED" if submit else "DRAFT"))
+    return d.name
+
+def ensure_role(role):
+    if not frappe.db.exists("Role",role):
+        d=frappe.new_doc("Role"); d.role_name=role; d.desk_access=1; d.is_custom=1
+        d.insert(ignore_permissions=True)
+        created["roles"].append(role)
+
+def ensure_user(role,email,first_name):
+    ensure_role(role)
+    ensure_role("CMP UAT Viewer")
+    is_new=not frappe.db.exists("User",email)
+    if is_new:
+        u=frappe.new_doc("User")
+        u.name=email; u.email=email; u.first_name=first_name
+        u.enabled=1; u.user_type="System User"
+        if hasfield("User","send_welcome_email"): u.send_welcome_email=0
+        u.append("roles",{"role":role})
+        u.append("roles",{"role":"CMP UAT Viewer"})
+        u.insert(ignore_permissions=True)
+        alphabet=string.ascii_letters+string.digits+"!@#%"
+        pwd="".join(secrets.choice(alphabet) for _ in range(18))
+        from frappe.utils.password import update_password
+        update_password(user=email,pwd=pwd)
+        credentials.append((email,pwd))
+        created["users"].append(email)
+    else:
+        u=frappe.get_doc("User",email)
+        if not int(u.enabled or 0): raise Exception("User UAT existing disabled: "+email)
+        changed=False
+        if not any(r.role==role for r in u.roles):
+            u.append("roles",{"role":role}); changed=True
+        if not any(r.role=="CMP UAT Viewer" for r in u.roles):
+            u.append("roles",{"role":"CMP UAT Viewer"}); changed=True
+        if changed: u.save(ignore_permissions=True)
+        # Existing account passwords are never reset by this setup.
+    if not frappe.db.exists("User Permission",{"user":email,"allow":"Company","for_value":COMPANY}):
+        up=frappe.new_doc("User Permission")
+        up.user=email; up.allow="Company"; up.for_value=COMPANY
+        if hasfield("User Permission","apply_to_all_doctypes"): up.apply_to_all_doctypes=1
+        up.insert(ignore_permissions=True)
+
+def set_role_perm(dt,role,props):
+    if not frappe.get_meta(dt).is_submittable and "submit" in props:
+        raise Exception("DocType bukan submittable: "+dt)
+    existing=frappe.db.exists("Custom DocPerm",{"parent":dt,"role":role,"permlevel":0,"if_owner":0})
+    if not existing:
+        from frappe.permissions import add_permission
+        add_permission(dt,role,0)
+    from frappe.permissions import update_permission_property
+    for field,value in props.items():
+        update_permission_property(dt,role,0,field,int(value),validate=False)
+    frappe.clear_cache(doctype=dt)
+
+def preflight():
+    if frappe.local.site!=SITE: raise Exception("Site aktif bukan frontend: "+str(frappe.local.site))
+    require("Company",COMPANY); require("Warehouse",PARENT_WH)
+    co=frappe.get_doc("Company",COMPANY)
+    if hasfield("Company","enable_perpetual_inventory") and not int(co.enable_perpetual_inventory or 0):
+        raise Exception("Perpetual Inventory belum aktif. Script tidak akan mengubah metode akuntansi Company secara otomatis.")
+    for a in [STOCK_ACCOUNT,OPENING_ACCOUNT,COST_CENTER,"1131.0010 - Piutang Dagang - PCMP",
+              "2111.001 - Hutang Dagang Dalam Negeri - PCMP","5200.000 - Beban Tidak Langsung - PCMP",
+              "4110.000 - Penjualan - PCMP","4210.000 - HPP Pembelian - PCMP",
+              "2115.000 - Stock Diterima Tapi Tidak Ditagih - PCMP","5110.020 - Penyesuaian Stock - PCMP"]:
+        require("Account",a)
+    require("Price List",BUYING_PRICE_LIST); require("Price List",SELLING_PRICE_LIST)
+    for x in ["PT Tirta Investama","PT Otomasi Jaya Simulasi",
+              "PT Panel Rekayasa Simulasi","PT Sistem Pabrik Simulasi"]: require("Customer",x)
+    for x in ["PT Sirkuit Nusa Simulasi","PT Daya Reka Simulasi"]: require("Supplier",x)
+    for x in ["FG-ECP-004","FG-PLC-001","FG-HMI-001","SA-ECP","SA-PLC","SA-HMI",
+              "RM-PS24","RM-HS","RM-WIRE","RM-TERM","RM-SCREW","RM-PCB-PLC","RM-PCB-HMI",
+              "RM-ECP-CAB","RM-ECP-KIT","RM-ECP-IO"]: assert_item(x)
+    for x in ["WS01","WS02","WS03","WS04"]: require("Workstation",x)
+    for x in ["OP-PREP-A","OP-SUB-A","OP-INTEGRASI-A","OP-UJI-A"]: require("Operation",x)
+    # Validate the workbook's WS03 single-capacity constraint and operation mapping.
+    ws03=frappe.get_doc("Workstation","WS03")
+    capacity_field=next((f for f in ["production_capacity","job_capacity","capacity"] if hasfield("Workstation",f)),None)
+    if capacity_field and not close(getattr(ws03,capacity_field),1,0.0001):
+        raise Exception("WS03 capacity harus 1 menurut workbook; field %s=%s"%(capacity_field,getattr(ws03,capacity_field)))
+    expected_ops={"OP-PREP-A":"WS01","OP-SUB-A":"WS02","OP-INTEGRASI-A":"WS03","OP-UJI-A":"WS04"}
+    for op,ws in expected_ops.items():
+        od=frappe.get_doc("Operation",op)
+        if hasfield("Operation","default_workstation") and od.default_workstation!=ws:
+            raise Exception("Default workstation %s harus %s, aktual %s"%(op,ws,od.default_workstation))
+    # Existing item controls used by M06 must already be valid; do not silently rewrite them.
+    plc=frappe.get_doc("Item","FG-PLC-001")
+    if not int(plc.has_serial_no or 0) or plc.serial_no_series!="FG-PLC-001-.#####":
+        raise Exception("FG-PLC-001 harus serial-tracked dengan series workbook FG-PLC-001-.##### untuk M06.")
+    if not int(plc.inspection_required_before_delivery or 0) or plc.quality_inspection_template!="CMP PLC Outgoing":
+        raise Exception("FG-PLC-001 harus memakai CMP PLC Outgoing dan inspection before delivery.")
+    ecp=frappe.get_doc("Item","FG-ECP-004")
+    if int(ecp.has_serial_no or 0): raise Exception("Workbook FG-ECP-004 non-serial; skenario M08 UAT memakai QI sample size 2.")
+    pcb_plc=frappe.get_doc("Item","RM-PCB-PLC")
+    if not int(pcb_plc.has_batch_no or 0) or not int(pcb_plc.create_new_batch or 0):
+        raise Exception("RM-PCB-PLC harus batch-tracked dan auto-create batch sesuai workbook.")
+    if not int(pcb_plc.inspection_required_before_purchase or 0) or pcb_plc.quality_inspection_template!="CMP PCB Incoming":
+        raise Exception("RM-PCB-PLC harus memakai CMP PCB Incoming dan inspection before purchase.")
+    for item,price in [("RM-PCB-ECP",820000),("RM-PS24",85000),("RM-PCB-PLC",120000),
+                       ("RM-PCB-HMI",180000),("RM-HS",42000),("RM-WIRE",9000),
+                       ("RM-TERM",4000),("RM-SCREW",1000),("RM-ECP-CAB",670000),
+                       ("RM-ECP-KIT",480000),("RM-ECP-IO",210000)]:
+        names=frappe.get_all("Item Price",filters={"item_code":item,"price_list":BUYING_PRICE_LIST,"buying":1},pluck="name",limit=1)
+        if not names: raise Exception("Buying Item Price tidak ditemukan: "+item)
+        rate=frappe.db.get_value("Item Price",names[0],"price_list_rate")
+        if not close(rate,price,0.01): raise Exception("Buying price mismatch: %s %s != %s"%(item,rate,price))
+    for item,price in [("FG-ECP-004",5400000),("FG-PLC-001",440000),("FG-HMI-001",600000)]:
+        names=frappe.get_all("Item Price",filters={"item_code":item,"price_list":SELLING_PRICE_LIST,"selling":1},pluck="name",limit=1)
+        if not names: raise Exception("Selling Item Price tidak ditemukan: "+item)
+        rate=frappe.db.get_value("Item Price",names[0],"price_list_rate")
+        if not close(rate,price,0.01): raise Exception("Selling price mismatch: %s %s != %s"%(item,rate,price))
+    # Existing UAT logins must not carry privileged roles that bypass Maker-Checker.
+    automatic_roles={"All","Guest","Desk User","CMP UAT Viewer"}
+    for role,email,first in ROLE_USERS:
+        if frappe.db.exists("User",email):
+            u=frappe.get_doc("User",email)
+            if not int(u.enabled or 0) or u.user_type!="System User":
+                raise Exception("UAT user existing disabled/non-System User: "+email)
+            actual={r.role for r in u.roles}
+            unexpected=actual-automatic_roles-{role}
+            if unexpected:
+                raise Exception("UAT user %s punya role tambahan yang dapat melewati Maker-Checker: %s"%(email,sorted(unexpected)))
+            other_company_perms=frappe.get_all("User Permission",filters={"user":email,"allow":"Company","for_value":["!=",COMPANY]},pluck="for_value")
+            if other_company_perms:
+                raise Exception("UAT user %s punya User Permission Company lain: %s"%(email,other_company_perms))
+    expected_sub_bom_costs={"SA-PLC":152000,"SA-HMI":212000,"SA-ECP":852000}
+    for item,expected_cost in expected_sub_bom_costs.items():
+        names=frappe.get_all("BOM",filters={"item":item,"company":COMPANY,"docstatus":1,"is_active":1,"is_default":1},pluck="name",limit=1)
+        if not names: raise Exception("Default active sub-BOM tidak ditemukan: "+item)
+        sub=frappe.get_doc("BOM",names[0])
+        if not close(sub.total_cost,expected_cost,2) or len(sub.items)!=2 or len(sub.operations)!=2:
+            raise Exception("Sub-BOM Stage1 tidak sesuai hasil verifikasi/workbook: %s (%s)"%(item,names[0]))
+    if not hasfield("Stock Reconciliation Item","batch_no"):
+        raise Exception("Stock Reconciliation Item.batch_no tidak ada; opening batch tidak aman.")
+    if not hasfield("Stock Entry","is_opening") or not hasfield("Stock Entry Detail","batch_no") or not hasfield("Stock Entry Detail","use_serial_batch_fields"):
+        raise Exception("Schema Stock Entry opening batch tidak lengkap.")
+    if hasfield("Stock Entry","stock_entry_type") and not frappe.db.exists("Stock Entry Type","Material Receipt"):
+        raise Exception("Stock Entry Type Material Receipt belum tersedia.")
+    for dt in ["BOM","Purchase Order","Quality Inspection","Stock Entry","Sales Invoice"]:
+        if not frappe.get_meta(dt).is_submittable: raise Exception("DocType tidak submittable: "+dt)
+    if not frappe.db.exists("Quality Inspection Template","CMP PCB Incoming"):
+        raise Exception("Template CMP PCB Incoming belum tersedia dari workbook.")
+    if not frappe.db.exists("Quality Inspection Template","CMP PLC Outgoing"):
+        raise Exception("Template CMP PLC Outgoing belum tersedia dari workbook.")
+    def check_template(tpl,param,lo,hi):
+        q=frappe.get_doc("Quality Inspection Template",tpl)
+        rows=[r for r in q.item_quality_inspection_parameter if r.specification==param]
+        if not rows or not close(rows[0].min_value,lo,0.001) or not close(rows[0].max_value,hi,0.001):
+            raise Exception("Parameter/range QI tidak sesuai workbook: %s / %s"%(tpl,param))
+    check_template("CMP PCB Incoming","Tegangan suplai PCB (V)",4.75,5.25)
+    check_template("CMP PLC Outgoing","Tegangan output (V)",23.5,24.5)
+    if not hasfield("Stock Settings","action_if_quality_inspection_is_not_submitted") or not hasfield("Stock Settings","action_if_quality_inspection_is_rejected"):
+        raise Exception("Stock Settings QI Stop controls tidak tersedia pada site ini.")
+    if not hasfield("Stock Settings","use_serial_batch_fields") or not hasfield("Stock Settings","enable_serial_and_batch_no_for_item"):
+        raise Exception("Stock Settings serial/batch controls tidak tersedia pada site ini.")
+    # Existing UAT warehouse ledgers are never overwritten; stock seeding verifies exact balances.
+    say("PREFLIGHT PASS: master, harga, sub-BOM, QI template, DocType schema.")
+
+
+def main():
+    preflight()
+    # 1) Accounts required by the workbook. Existing historical GL rows are untouched.
+    ensure_account("Beban Scrap Simulasi - PCMP","5200.000 - Beban Tidak Langsung - PCMP","Expense Account")
+    ensure_account("Beban Operasi Terkapitalisasi Simulasi - PCMP","5200.000 - Beban Tidak Langsung - PCMP","Expenses Included In Valuation")
+    company=frappe.get_doc("Company",COMPANY)
+    account_targets={
+        "default_receivable_account":"1131.0010 - Piutang Dagang - PCMP",
+        "default_payable_account":"2111.001 - Hutang Dagang Dalam Negeri - PCMP",
+        "default_operating_cost_account":"Beban Operasi Terkapitalisasi Simulasi - PCMP",
+        "default_inventory_account":STOCK_ACCOUNT,
+        "default_income_account":"4110.000 - Penjualan - PCMP",
+        "default_expense_account":"4210.000 - HPP Pembelian - PCMP",
+        "stock_received_but_not_billed":"2115.000 - Stock Diterima Tapi Tidak Ditagih - PCMP",
+        "stock_adjustment_account":"5110.020 - Penyesuaian Stock - PCMP",
+        "default_cost_center":COST_CENTER,
+    }
+    for field,value in account_targets.items():
+        if hasfield("Company",field) and getattr(company,field,None)!=value:
+            old=getattr(company,field,None)
+            setattr(company,field,value); created["account_updates"].append({"field":field,"from":old,"to":value})
+    company.save(ignore_permissions=True)
+
+    # 2) Isolated warehouse tree; Company default warehouses are deliberately unchanged.
+    root=ensure_warehouse(WH["root"],PARENT_WH,1)
+    main_group=ensure_warehouse("CMP UAT Main - PCMP",root,1)
+    ops_group=ensure_warehouse("CMP UAT Ops - PCMP",root,1)
+    for key in ["main_rm","main_wip","main_fg","main_quarantine","main_scrap"]:
+        ensure_warehouse(WH[key],main_group,0)
+    for key in ["ops_rm","ops_wip","ops_fg","ops_quarantine","ops_scrap"]:
+        ensure_warehouse(WH[key],ops_group,0)
+
+    # 3) QC templates and the isolated ECP incoming-lot Item variant.
+    ensure_qit("CMP ECP Outgoing UAT","Tegangan output (V)",23.5,24.5)
+    ecp_raw=ensure_item_ecp_uat(WH["main_rm"])
+    ensure_item_price(ecp_raw,820000)
+    # Keep FG-ECP-004 master flags unchanged because it has historical open Sales Orders.
+    # M08 records an explicit manual QI against the draft Delivery Note; M06 tests hard-stop QC
+    # using FG-PLC-001, whose workbook item master already requires outgoing inspection.
+    ecp_fg=frappe.get_doc("Item","FG-ECP-004")
+    if int(ecp_fg.has_serial_no or 0):
+        raise Exception("FG-ECP-004 unexpectedly serial-tracked; re-check workbook before M08.")
+    # Rejected / missing QI must stop stock delivery/receipt.
+    stock_settings=frappe.get_single("Stock Settings")
+    stock_targets={"enable_serial_and_batch_no_for_item":1,"use_serial_batch_fields":1,
+        "action_if_quality_inspection_is_not_submitted":"Stop","action_if_quality_inspection_is_rejected":"Stop"}
+    stock_changed=False
+    for field,value in stock_targets.items():
+        old=getattr(stock_settings,field,None)
+        if old!=value:
+            setattr(stock_settings,field,value); stock_changed=True
+            created["global_updates"].append({"doctype":"Stock Settings","field":field,"from":old,"to":value})
+    if stock_changed: stock_settings.save(ignore_permissions=True)
+
+    # 4) UAT marker fields: identify UAT documents; Maker-Checker is enforced by role submit permissions.
+    for dt in ["BOM","Purchase Order","Quality Inspection","Stock Entry","Sales Invoice"]:
+        ensure_custom_field(dt,"custom_cmp_uat","Transaksi UAT CMP","Check","company",0)
+    ensure_custom_field("BOM","custom_cmp_uat_key","CMP UAT BOM Key","Data","custom_cmp_uat")
+
+    # 5) Build BOMs from workbook BOM Header / Komponen / Operasi.
+    RM_MAIN=WH["main_rm"]; FG_MAIN=WH["main_fg"]
+    RM_OPS=WH["ops_rm"]; FG_OPS=WH["ops_fg"]
+    sub_ops=[
+        {"operation":"OP-PREP-A","sequence":1,"workstation":"WS01","minutes":6,"rate":60000},
+        {"operation":"OP-SUB-A","sequence":2,"workstation":"WS02","minutes":12,"rate":90000},
+    ]
+    fg_ops=[
+        {"operation":"OP-INTEGRASI-A","sequence":1,"workstation":"WS03","minutes":18,"rate":120000},
+        {"operation":"OP-UJI-A","sequence":2,"workstation":"WS04","minutes":10,"rate":90000},
+    ]
+    ecp_ops=[
+        {"operation":"OP-INTEGRASI-A","sequence":1,"workstation":"WS03","minutes":68,"rate":120000},
+        {"operation":"OP-UJI-A","sequence":2,"workstation":"WS04","minutes":40,"rate":90000},
+    ]
+    sa_ecp=ensure_bom("SA-ECP-MAIN", "SA-ECP", RM_MAIN, RM_MAIN,[
+        {"item":ecp_raw,"qty":1,"uom":"Nos","rate":820000},
+        {"item":"RM-TERM","qty":2,"uom":"Nos","rate":4000},
+    ],sub_ops,852000,True)
+    ecp_fg_bom=ensure_bom("FG-ECP-004-MAIN-V1","FG-ECP-004",RM_MAIN,FG_MAIN,[
+        {"item":"SA-ECP","qty":1,"uom":"Nos","rate":852000,"bom_no":sa_ecp},
+        {"item":"RM-PS24","qty":1,"uom":"Nos","rate":85000},
+        {"item":"RM-ECP-CAB","qty":1,"uom":"Nos","rate":670000},
+        {"item":"RM-ECP-KIT","qty":1,"uom":"Nos","rate":480000},
+        {"item":"RM-ECP-IO","qty":2,"uom":"Nos","rate":210000},
+        {"item":"RM-WIRE","qty":3.5,"uom":"Meter","rate":9000},
+        {"item":"RM-TERM","qty":8,"uom":"Nos","rate":4000},
+        {"item":"RM-SCREW","qty":4,"uom":"Nos","rate":1000},
+    ],ecp_ops,2770500,True)
+
+    sa_plc=ensure_bom("SA-PLC-OPS","SA-PLC",RM_OPS,RM_OPS,[
+        {"item":"RM-PCB-PLC","qty":1,"uom":"Nos","rate":120000},
+        {"item":"RM-TERM","qty":2,"uom":"Nos","rate":4000},
+    ],sub_ops,152000,True)
+    sa_hmi=ensure_bom("SA-HMI-OPS","SA-HMI",RM_OPS,RM_OPS,[
+        {"item":"RM-PCB-HMI","qty":1,"uom":"Nos","rate":180000},
+        {"item":"RM-TERM","qty":2,"uom":"Nos","rate":4000},
+    ],sub_ops,212000,True)
+    plc_components=lambda wire:[
+        {"item":"SA-PLC","qty":1,"uom":"Nos","rate":152000,"bom_no":sa_plc},
+        {"item":"RM-PS24","qty":1,"uom":"Nos","rate":85000},
+        {"item":"RM-HS","qty":1,"uom":"Nos","rate":42000},
+        {"item":"RM-WIRE","qty":wire,"uom":"Meter","rate":9000},
+        {"item":"RM-TERM","qty":2,"uom":"Nos","rate":4000},
+        {"item":"RM-SCREW","qty":4,"uom":"Nos","rate":1000},
+    ]
+    bom_plc_v1=ensure_bom("FG-PLC-001-OPS-V1","FG-PLC-001",RM_OPS,FG_OPS,plc_components(2),fg_ops,360000,True)
+    # M04 V2 is deliberately NOT pre-created: the Maker must duplicate V1 in the video,
+    # change RM-WIRE from 2.0 to 2.5 m, tag UAT, save Draft; Checker submits it.
+    bom_hmi=ensure_bom("FG-HMI-001-OPS-V1","FG-HMI-001",RM_OPS,FG_OPS,[
+        {"item":"SA-HMI","qty":1,"uom":"Nos","rate":212000,"bom_no":sa_hmi},
+        {"item":"RM-PS24","qty":1,"uom":"Nos","rate":85000},
+        {"item":"RM-HS","qty":1,"uom":"Nos","rate":42000},
+        {"item":"RM-WIRE","qty":2,"uom":"Meter","rate":9000},
+        {"item":"RM-TERM","qty":2,"uom":"Nos","rate":4000},
+        {"item":"RM-SCREW","qty":4,"uom":"Nos","rate":1000},
+    ],fg_ops,420000,True)
+
+    # 6) Opening stock: M03–M07 >=3x; M01/M02/M08 intentional shortages remain visible.
+    batch=ensure_batch("RM-PCB-PLC","CMP-UAT-PLC-OPEN-001")
+    ops_rates={k:RATES[k] for k in OPS_STOCK if k!="RM-PCB-PLC"}
+    ops_nonbatch={k:v for k,v in OPS_STOCK.items() if k!="RM-PCB-PLC"}
+    seed_stock(RM_OPS,ops_nonbatch,ops_rates)
+    seed_batch_opening_stock("RM-PCB-PLC",OPS_STOCK["RM-PCB-PLC"],RATES["RM-PCB-PLC"],RM_OPS,batch)
+    main_rates={k:RATES[k] for k in MAIN_STOCK}
+    seed_stock(RM_MAIN,MAIN_STOCK,main_rates)
+    # Deliberate zero initial stock for the ECP PCB lot; PO target later is 6 (3x need).
+    if not close(actual_qty(ecp_raw,RM_MAIN),0,0.0001):
+        raise Exception("M02 PCB ECP UAT harus mulai dari nol untuk shortage.")
+    if not close(actual_qty("RM-PS24",RM_MAIN),1,0.0001):
+        raise Exception("M02 PSU UAT harus mulai dari 1 untuk shortage 1.")
+
+    # 7) Role/user setup from workbook Role and Workflow / IMPOR - User.
+    for role,email,first in ROLE_USERS: ensure_user(role,email,first)
+    role_perm={
+        "BOM": [("CMP Engineering",{"read":1,"write":1,"create":1,"submit":0,"delete":0,"cancel":0}),
+                ("CMP Engineering Approver",{"read":1,"write":1,"create":0,"submit":1,"delete":0,"cancel":0})],
+        "Purchase Order": [("CMP Buyer",{"read":1,"write":1,"create":1,"submit":0,"delete":0,"cancel":0}),
+                           ("CMP Purchase Approver",{"read":1,"write":1,"create":0,"submit":1,"delete":0,"cancel":0})],
+        "Quality Inspection": [("CMP Inspector",{"read":1,"write":1,"create":1,"submit":0,"delete":0,"cancel":0}),
+                               ("CMP QA Approver",{"read":1,"write":1,"create":0,"submit":1,"delete":0,"cancel":0})],
+        "Stock Entry": [("CMP Warehouse",{"read":1,"write":1,"create":1,"submit":0,"delete":0,"cancel":0}),
+                        ("CMP Stock Approver",{"read":1,"write":1,"create":0,"submit":1,"delete":0,"cancel":0})],
+        "Sales Invoice": [("CMP Billing",{"read":1,"write":1,"create":1,"submit":0,"delete":0,"cancel":0}),
+                          ("CMP Finance Approver",{"read":1,"write":1,"create":0,"submit":1,"delete":0,"cancel":0})],
+    }
+    for dt,pairs in role_perm.items():
+        for role,props in pairs: set_role_perm(dt,role,props)
+    # Read-only access to the related masters and transaction records for all UAT users.
+    viewer_doctypes=["Customer","Supplier","Item","Item Group","Warehouse","Company","Account","Cost Center",
+        "Price List","Item Price","Workstation","Operation","BOM","Batch","Quality Inspection Template",
+        "Quality Inspection Parameter","Sales Order","Production Plan","Work Order","Job Card","Material Request",
+        "Purchase Order","Purchase Receipt","Purchase Invoice","Delivery Note","Quality Inspection","Stock Entry",
+        "Sales Invoice","Serial No","Serial and Batch Bundle","Stock Ledger Entry","GL Entry","Bin"]
+    for dt in viewer_doctypes:
+        if frappe.db.exists("DocType",dt) and not frappe.get_meta(dt).istable:
+            props={"read":1}
+            if hasfield("DocPerm","select"): props["select"]=1
+            set_role_perm(dt,"CMP UAT Viewer",props)
+
+    # 8) Final validation. Never change existing default BOMs or Company warehouses.
+    for key in ["SA-ECP-MAIN","FG-ECP-004-MAIN-V1","SA-PLC-OPS","SA-HMI-OPS",
+                "FG-PLC-001-OPS-V1","FG-HMI-001-OPS-V1"]:
+        name=frappe.db.get_value("BOM",{"custom_cmp_uat_key":key},"name")
+        d=frappe.get_doc("BOM",name)
+        if d.docstatus!=1 or int(d.is_default or 0)!=0 or not int(d.is_active or 0):
+            raise Exception("Final BOM validation gagal: "+key)
+    if not close(actual_qty("RM-PCB-PLC",WH["ops_rm"]),39,0.0001): raise Exception("Buffer PCB PLC salah.")
+    if not close(actual_qty("RM-WIRE",WH["ops_rm"]),90,0.0001): raise Exception("Buffer kabel operasi salah.")
+    if not close(actual_qty("RM-PS24",WH["main_rm"]),1,0.0001): raise Exception("Shortage PSU ECP tidak terjaga.")
+    if not close(actual_qty(ecp_raw,WH["main_rm"]),0,0.0001): raise Exception("Shortage PCB ECP tidak terjaga.")
+    # Ensure existing default BOMs were not changed.
+    for item in ["FG-ECP-004","FG-PLC-001","FG-HMI-001"]:
+        defaults=frappe.get_all("BOM",filters={"item":item,"company":COMPANY,"docstatus":1,"is_active":1,"is_default":1},pluck="name")
+        if not defaults: raise Exception("Default BOM existing hilang untuk "+item)
+
+    report={
+        "status":"PASS",
+        "site":SITE,"company":COMPANY,
+        "source_workbook":"ERPNext_Cakrawala_Revisi_80_Final.xlsx",
+        "source_workbook_sha256":WORKBOOK_SHA256,
+        "source_sheets":["Order Uji","Saldo Awal Uji","Kebutuhan Material","Pembelian M02","BOM Header","BOM Komponen","BOM Operasi","Role dan Workflow","Test Register"],
+        "agreed_override":{"M01_M02_M08":"one Sales Order","customer":"PT Tirta Investama","item":"FG-ECP-004","qty":2,"rate":5400000,"net_total":10800000},
+        "M03_M07":{
+            "M03":[{"customer":"PT Otomasi Jaya Simulasi","item":"FG-PLC-001","qty":1,"rate":440000,"workstation":"WS03","slot":"09:00-09:18"},{"customer":"PT Panel Rekayasa Simulasi","item":"FG-HMI-001","qty":1,"rate":600000,"workstation":"WS03","slot":"09:18-09:36"}],
+            "M04":{"customer":"PT Otomasi Jaya Simulasi","item":"FG-PLC-001","qty":2,"wire_v1_m":2,"wire_v2_m":2.5,"expected_bom_v2_cost":364500,"maker_checker":True,"v2_creation":"Maker duplicates V1 during the demo; Checker submits; keep non-default and select explicitly on WO to protect existing default BOM"},
+            "M05":{"customer":"PT Panel Rekayasa Simulasi","item":"FG-PLC-001","qty":2,"wire_standard_m":4,"wire_actual_m":5,"variance_m":1,"variance_value":9000},
+            "M06":{"customer":"PT Sistem Pabrik Simulasi","item":"FG-PLC-001","qty":2,"serials":2,"readings_V":[22,24],"result":"one rejected to quarantine/scrap; one accepted"},
+            "M07":{"customer":"PT Sistem Pabrik Simulasi","item":"FG-PLC-001","wo_qty":6,"manufacture_qty":2,"remaining_qty":4}
+        },
+        "warehouses":WH,
+        "bom_map":created["boms"],
+        "opening_stock":{"main_ECP":MAIN_STOCK,"ops_PLC_HMI":OPS_STOCK,"batch":"CMP-UAT-PLC-OPEN-001"},
+        "M02_purchase_plan":{"RM-PCB-ECP-UAT":{"supplier":"PT Sirkuit Nusa Simulasi","shortage":2,"PO_qty_for_3x_buffer":6,"rate":820000,"incoming_QI":"CMP PCB Incoming","reading_V":5.00},"RM-PS24":{"supplier":"PT Daya Reka Simulasi","shortage":1,"PO_qty_for_3x_buffer":5,"rate":85000}},
+        "quality":{"ECP_outgoing_template":"CMP ECP Outgoing UAT","ECP_item_master_flags":"unchanged to protect historical open Sales Orders","ECP_serial_tracking":False,"ECP_QI_method":"manual Quality Inspection against draft Delivery Note, sample size 2 (FG-ECP-004 is non-serial in workbook)","PLC_outgoing_template":"CMP PLC Outgoing","incoming_PCB_template":"CMP PCB Incoming","rejected_or_missing_QI_action":"Stop"},
+        "M08_standard_financial_target":{"net_sales":10800000,"standard_cogs":5541000,"standard_gross_profit":5259000,"standard_gross_margin_pct":48.694444},
+        "account_updates":created["account_updates"],"global_settings_updates":created["global_updates"],
+        "roles_created":created["roles"],"users_created":created["users"],"viewer_role":"CMP UAT Viewer","maker_checker_permissions":list(role_perm.keys()),
+        "credentials_file":CREDS,
+        "safety":["Tidak ada Sales Order/Purchase Order/Work Order historis yang diubah.","Tidak ada transaksi historis dihapus/dibatalkan.","Company default warehouse tidak diubah.","Existing default BOM tidak diubah; BOM UAT tetap non-default.","Tidak mengaktifkan Workflow global pada DocType standar agar dokumen historis tidak terkena perubahan; Maker-Checker diterapkan lewat hak Submit per role.","Stok M03-M07 disiapkan 3x agregat; shortage M02 dipertahankan secara terisolasi."],
+        "manual_entry_note":"Untuk PO, QI, Stock Entry, dan Sales Invoice UAT, centang field Transaksi UAT CMP untuk penandaan. Maker menyimpan draft; Checker berbeda akun yang melakukan Submit. Sales Order/Production Plan/Work Order dibuat manual mengikuti panduan.",
+    }
+    with open(REPORT,"w",encoding="utf-8") as f: json.dump(report,f,ensure_ascii=False,indent=2,default=str)
+    if credentials:
+        with open(CREDS,"w",encoding="utf-8") as f:
+            f.write("CMP UAT TEST ACCOUNTS — CHANGE PASSWORD AFTER FIRST LOGIN\n")
+            f.write("Do not share this file. Existing users' passwords were not reset.\n\n")
+            for email,pwd in credentials: f.write(email+"\t"+pwd+"\n")
+        os.chmod(CREDS,0o600)
+    else:
+        with open(CREDS,"w",encoding="utf-8") as f:
+            f.write("No new user accounts created. Existing UAT account passwords were not changed.\n")
+        os.chmod(CREDS,0o600)
+    frappe.db.commit()
+    with open(SUCCESS,"w") as f: f.write("PASS\n")
+    print("\n========== CMP UAT SETUP PASS ==========")
+    print(json.dumps(report,ensure_ascii=False,indent=2,default=str))
+
+try:
+    main()
+except Exception:
+    frappe.db.rollback()
+    with open("/tmp/CMP_UAT_SETUP_FAILED","w") as f: f.write("FAILED — transaction rolled back\n")
+    print("\n========== CMP UAT SETUP FAILED — ROLLBACK ==========")
+    traceback.print_exc()
+    raise
+PYCODE
+
+info "Copy script Python ke container"
+docker exec "${BACKEND}" bash -lc 'rm -f /tmp/CMP_UAT_SETUP_SUCCESS /tmp/CMP_UAT_SETUP_FAILED /tmp/CMP_UAT_SETUP_RESULT.json /tmp/CMP_UAT_Credentials.txt /tmp/cmp_uat_setup.py'
+docker cp "${PY_HOST}" "${BACKEND}:/tmp/cmp_uat_setup.py" >/dev/null
+
+info "Jalankan setup dalam site frontend"
+set +e
+docker exec -i "${BACKEND}" bash -lc "cd /home/frappe/frappe-bench && bench --site ${SITE} console" <<'PYCONSOLE' 2>&1 | tee -a "${LOG_FILE}"
+import traceback
+try:
+    exec(compile(open('/tmp/cmp_uat_setup.py','rb').read(), '/tmp/cmp_uat_setup.py', 'exec'), globals(), globals())
+except BaseException:
+    traceback.print_exc()
+exit()
+PYCONSOLE
+CONSOLE_RC=${PIPESTATUS[0]}
+set -e
+
+if docker exec "${BACKEND}" test -f /tmp/CMP_UAT_SETUP_SUCCESS; then
+  docker cp "${BACKEND}:/tmp/CMP_UAT_SETUP_RESULT.json" "${BACKUP_DIR}/CMP_UAT_SETUP_RESULT.json" >/dev/null
+  docker cp "${BACKEND}:/tmp/CMP_UAT_Credentials.txt" "${BACKUP_DIR}/CMP_UAT_Credentials.txt" >/dev/null
+  chmod 600 "${BACKUP_DIR}/CMP_UAT_Credentials.txt"
+  echo
+  echo "============================================================"
+  echo " SETUP PASS"
+  echo " Report      : ${BACKUP_DIR}/CMP_UAT_SETUP_RESULT.json"
+  echo " Credentials : ${BACKUP_DIR}/CMP_UAT_Credentials.txt"
+  echo " Log         : ${LOG_FILE}"
+  echo " Backup      : ${BACKUP_DIR}/backups"
+  echo "============================================================"
+  echo "JANGAN jalankan ulang setelah transaksi UAT dimulai."
+  echo "Kirim CMP_UAT_SETUP_RESULT.json dan log jika ingin saya susun panduan klik/narasi final."
+else
+  docker cp "${BACKEND}:/tmp/CMP_UAT_SETUP_FAILED" "${BACKUP_DIR}/CMP_UAT_SETUP_FAILED" >/dev/null 2>&1 || true
+  echo "SETUP GAGAL / ROLLBACK. Tidak ada hasil PASS." >&2
+  echo "Log: ${LOG_FILE}" >&2
+  echo "Backup tetap tersimpan: ${BACKUP_DIR}/backups" >&2
+  exit 1
+fi

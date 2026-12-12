@@ -1,0 +1,62 @@
+{
+  "site": "frontend",
+  "site_directory": "/home/frappe/frappe-bench/sites/frontend",
+  "sanitized_site_configuration": {
+    "site": "frontend",
+    "db_name": "_677b799a02a6036a",
+    "db_type": "mariadb",
+    "db_host": null,
+    "db_port": null,
+    "host_name": null,
+    "has_db_password": true,
+    "has_encryption_key": true
+  },
+  "installed_apps": [
+    "erpnext",
+    "frappe"
+  ],
+  "file_inventory": {
+    "scope": [
+      "public/files",
+      "private/files",
+      "private/backups"
+    ],
+    "individual_filenames_recorded": false,
+    "totals": {
+      "file_count": 51,
+      "total_bytes": 4394063
+    },
+    "by_directory_and_extension": [
+      {
+        "directory_extension": "private/backups|.gz",
+        "file_count": 2,
+        "total_bytes": 3126380
+      },
+      {
+        "directory_extension": "private/backups|.json",
+        "file_count": 2,
+        "total_bytes": 568
+      },
+      {
+        "directory_extension": "private/backups|.tar",
+        "file_count": 4,
+        "total_bytes": 880640
+      },
+      {
+        "directory_extension": "private/files|.csv",
+        "file_count": 8,
+        "total_bytes": 34790
+      },
+      {
+        "directory_extension": "private/files|.json",
+        "file_count": 2,
+        "total_bytes": 1604
+      },
+      {
+        "directory_extension": "private/files|.xlsx",
+        "file_count": 33,
+        "total_bytes": 350081
+      }
+    ]
+  }
+}

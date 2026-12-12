@@ -1,0 +1,76 @@
+{
+  "package": "CMP_STAGE2_REPAIR_PACKAGE",
+  "version": "1.0.1",
+  "created_at": "2026-12-09",
+  "target": {
+    "site": "frontend",
+    "company": "PT Cakrawala Manufaktur Presisi",
+    "abbr": "PCMP",
+    "container_default": "erpnext-backend-1"
+  },
+  "execution_policy": "DRY-RUN by default; explicit --apply required; fail-closed on any target drift; ORM save only; no SQL writes; no client1 operations.",
+  "changes": [
+    {
+      "id": "WH-QA-001",
+      "doctype": "Warehouse",
+      "records": [
+        "CMP UAT ECP Karantina - PCMP",
+        "CMP UAT HMI Karantina - PCMP",
+        "CMP UAT PLC Karantina - PCMP"
+      ],
+      "field": "is_rejected_warehouse",
+      "before": 0,
+      "after": 1,
+      "reason": "Dedicated UAT quarantine warehouses are empty in extracted SLE/Bin data; flag them as rejected warehouses to support rejection routing. The operational CMP Karantina warehouse is excluded because it already has SLE/Bin history.",
+      "rollback": "Restore exact pre-change is_rejected_warehouse values from generated backup JSON.",
+      "evidence_required": "Runtime confirms exact site/company, field metadata, no SLE rows and no Bin rows for all three warehouses."
+    }
+  ],
+  "no_change_decisions": [
+    {
+      "area": "BOM",
+      "decision": "No BOM edits or duplicate BOMs. 88 workbook BOMs align with 88 active/default live BOMs after the explicit M04 FG-PLC-001 RM-WIRE revision to 2.5."
+    },
+    {
+      "area": "Costing SA-ECP",
+      "decision": "No price/BOM adjustment. Current live BOM-SA-ECP-001 total_cost is Rp852.000 and reconciles independently."
+    },
+    {
+      "area": "Price Lists",
+      "decision": "No price changes. RM-PCB-ECP is priced on CMP Buying; RM-PCB-ECP-UAT is a distinct item on CMP UAT Buying."
+    },
+    {
+      "area": "Company/Accounts",
+      "decision": "No changes. Required default accounts and both workbook-proposed expense accounts already exist and Company defaults point to valid accounts."
+    },
+    {
+      "area": "UOM/Operations/Workstations",
+      "decision": "No changes. BOM audit found no component UOM mismatch; 8 Workstations and 8 Operations exist."
+    },
+    {
+      "area": "QC",
+      "decision": "No QC template/inspection changes. 2 templates and 3 submitted inspections exist; runtime process gate remains to be tested."
+    },
+    {
+      "area": "Maker-Checker",
+      "decision": "HOLD. Active Workflow references missing DocType CMP UAT BOM Change Request. Do not modify workflow or permissions until the custom DocType and its field metadata are supplied/installed."
+    },
+    {
+      "area": "Historical transactions",
+      "decision": "No edits. Preserve all submitted PO/SO/WO/SE/DN/SI, SLE and GL records. 132 PO have no PR or Purchase Invoice in extraction; procurement lifecycle is incomplete."
+    }
+  ],
+  "forbidden": [
+    "client1",
+    "SQL UPDATE/DELETE/INSERT",
+    "cancel/amend historical documents",
+    "disable validation",
+    "duplicate BOM creation",
+    "bulk permission rewrite"
+  ],
+  "notes": [
+    "Dry-run no longer creates the backup directory or writes site files.",
+    "Apply verifies the before-state backup before saving records.",
+    "Warehouse changes are verified inside the transaction before commit."
+  ]
+}

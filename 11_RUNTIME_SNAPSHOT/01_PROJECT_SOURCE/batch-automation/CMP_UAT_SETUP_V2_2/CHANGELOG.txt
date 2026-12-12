@@ -1,0 +1,7 @@
+V2.2 CHANGELOG
+1. Fixed Workflow parent schema validation.
+2. Added schema-aware support for modern Workflow.conditions child table and legacy Workflow.condition.
+3. Moved allow_self_approval to Workflow Transition rows, where it belongs.
+4. Maker transition allows self-action; Checker approval blocks self-approval.
+5. Added preflight checks for Workflow Condition, Workflow Transition, and Workflow Document State child schemas.
+6. No business data changes are performed before the user explicitly confirms APPLY.

@@ -1,0 +1,29 @@
+[
+    {
+        "CreatedAt": "2026-11-23T15:30:26Z",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/erpnext_db-data/_data",
+        "Name": "erpnext_db-data",
+        "Options": null,
+        "Scope": "local"
+    },
+    {
+        "CreatedAt": "2026-11-23T15:30:26Z",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/erpnext_sites/_data",
+        "Name": "erpnext_sites",
+        "Options": null,
+        "Scope": "local"
+    },
+    {
+        "CreatedAt": "2026-11-23T15:30:26Z",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/erpnext_logs/_data",
+        "Name": "erpnext_logs",
+        "Options": null,
+        "Scope": "local"
+    }
+]

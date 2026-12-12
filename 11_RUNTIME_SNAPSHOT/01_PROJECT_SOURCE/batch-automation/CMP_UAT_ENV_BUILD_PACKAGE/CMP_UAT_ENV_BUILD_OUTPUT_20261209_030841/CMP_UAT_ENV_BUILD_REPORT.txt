@@ -1,0 +1,45 @@
+CMP UAT ENVIRONMENT BUILD REPORT
+========================================================================
+STATUS: BUILD_FAILED_ROLLED_BACK
+SITE: frontend
+COMPANY: PT Cakrawala Manufaktur Presisi
+BUILT AT: 2026-12-09 10:09:06.872467
+
+UAT BOMs:
+
+OPENING STOCK ENTRIES:
+
+COMPANY ACCOUNT SETUP:
+{'accounts': {'default_receivable_account': {'old': '1131.0010 - Piutang Dagang - PCMP', 'new': '1131.0010 - Piutang Dagang - PCMP', 'changed': False}, 'default_payable_account': {'old': '2111.001 - Hutang Dagang Dalam Negeri - PCMP', 'new': '2111.001 - Hutang Dagang Dalam Negeri - PCMP', 'changed': False}, 'default_operating_cost_account': {'old': 'Beban Operasi Terkapitalisasi Simulasi - PCMP', 'new': 'Beban Operasi Terkapitalisasi Simulasi - PCMP', 'changed': False}}, 'changed': False}
+
+WORKBOOK BOM RECONCILIATION:
+{'selected_bom_count': 10, 'component_qty_uom_operation_specs_match_after_selecting_fg_plc_001_v2': True, 'source_of_truth': 'BOM workbook sheets supply intended component, quantity, UOM and operation definitions. The live ERPNext frontend is authoritative for already-imported BOM versions, current master IDs, current Item Price, warehouses, DocType fields and permissions. Existing BOMs are not re-imported; UAT copies are reconciled from live records, with the dedicated M02 component substitution applied only to the UAT SA-ECP copy.', 'note': 'Workbook non-BOM sheets, transaction data, dashboard/test-register suggestions, stock balances and account defaults are not treated as authoritative. M01-M08 follow the previously agreed scenario definitions, not the workbook test register.', 'uat_only_override': 'The SA-ECP UAT copy substitutes RM-PCB-ECP-UAT for source RM-PCB-ECP, with the same qty/UOM and live-validated rate from CMP UAT Buying; source/production BOM remains unchanged.'}
+
+STOCK BUFFER VALIDATION:
+ECP | RM-ECP-CAB | need=2.0 | factor=3.0 | opening=6.0 | shortage_exception=False
+ECP | RM-PCB-ECP-UAT | need=2.0 | factor=3.0 | opening=0.0 | shortage_exception=True
+ECP | RM-TERM | need=20.0 | factor=3.0 | opening=60.0 | shortage_exception=False
+ECP | RM-PS24 | need=2.0 | factor=3.0 | opening=6.0 | shortage_exception=False
+ECP | RM-WIRE | need=7.0 | factor=3.0 | opening=21.0 | shortage_exception=False
+ECP | RM-ECP-IO | need=4.0 | factor=3.0 | opening=12.0 | shortage_exception=False
+ECP | RM-ECP-KIT | need=2.0 | factor=3.0 | opening=6.0 | shortage_exception=False
+ECP | RM-SCREW | need=8.0 | factor=3.0 | opening=24.0 | shortage_exception=False
+PLC | RM-HS | need=5.0 | factor=3.0 | opening=15.0 | shortage_exception=False
+PLC | RM-PCB-PLC | need=5.0 | factor=3.0 | opening=15.0 | shortage_exception=False
+PLC | RM-TERM | need=36.0 | factor=3.0 | opening=108.0 | shortage_exception=False
+PLC | RM-PS24 | need=5.0 | factor=3.0 | opening=15.0 | shortage_exception=False
+PLC | RM-WIRE | need=16.0 | factor=3.0 | opening=48.0 | shortage_exception=False
+PLC | RM-SCREW | need=20.0 | factor=3.0 | opening=60.0 | shortage_exception=False
+HMI | RM-PCB-HMI | need=7.0 | factor=3.0 | opening=21.0 | shortage_exception=False
+HMI | RM-HS | need=7.0 | factor=3.0 | opening=21.0 | shortage_exception=False
+HMI | RM-TERM | need=40.0 | factor=3.0 | opening=120.0 | shortage_exception=False
+HMI | RM-PS24 | need=7.0 | factor=3.0 | opening=21.0 | shortage_exception=False
+HMI | RM-WIRE | need=17.0 | factor=3.0 | opening=51.0 | shortage_exception=False
+HMI | RM-SCREW | need=28.0 | factor=3.0 | opening=84.0 | shortage_exception=False
+
+PERMISSIONS:
+
+PRESERVATION CHECKS:
+
+SCENARIO STATUS: PREPARED_NOT_EXECUTED
+M01-M08 business transactions were NOT created or executed by this build.

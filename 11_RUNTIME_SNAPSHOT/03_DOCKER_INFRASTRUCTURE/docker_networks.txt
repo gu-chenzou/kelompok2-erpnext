@@ -1,0 +1,11 @@
+NETWORK ID     NAME                                    DRIVER    SCOPE
+634cef52d41a   bridge                                  bridge    local
+fb898da40235   erpnext_frappe_network                  bridge    local
+8d54713fae3a   host                                    host      local
+51cd6a4ff915   idempiere12-k5_default                  bridge    local
+898cf23d1a23   idempiere12_idempiere12-net             bridge    local
+ffe0d791a0de   idempiere_idempiere-net                 bridge    local
+a9ce79585d80   idurar9_idurar-network                  bridge    local
+c5395e9abc99   idurar-e2e-net-20261207-101847-02e40e   bridge    local
+5030933b8e13   idurar-erp-crm_idurar-network           bridge    local
+4b067ca3ac2e   none                                    null      local

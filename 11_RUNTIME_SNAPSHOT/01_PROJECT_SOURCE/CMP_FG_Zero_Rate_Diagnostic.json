@@ -1,0 +1,3500 @@
+{
+  "site": "frontend",
+  "zero_rate_count": 145,
+  "unique_items": 11,
+  "summary": {
+    "RM-HL": 25,
+    "RM-PS48": 30,
+    "RM-ECP-CAB": 10,
+    "RM-ECP-KIT": 10,
+    "RM-ECP-IO": 10,
+    "RM-VFD-CAB": 10,
+    "RM-VFD-KIT": 10,
+    "RM-VFD-IO": 10,
+    "RM-SCM-CAB": 10,
+    "RM-SCM-KIT": 10,
+    "RM-SCM-IO": 10
+  },
+  "details": [
+    {
+      "fg": "FG-PLC-006",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PLC-007",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PLC-008",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PLC-009",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PLC-010",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-MDR-001",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-MDR-002",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-MDR-003",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-MDR-004",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-MDR-005",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-MDR-006",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-MDR-006",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-MDR-007",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-MDR-007",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-MDR-008",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-MDR-008",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-MDR-009",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-MDR-009",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-MDR-010",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-MDR-010",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SEN-006",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SEN-007",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SEN-008",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SEN-009",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SEN-010",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-HMI-006",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-HMI-007",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-HMI-008",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-HMI-009",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-HMI-010",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PDU-001",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PDU-002",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PDU-003",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PDU-004",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PDU-005",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PDU-006",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PDU-006",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PDU-007",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PDU-007",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PDU-008",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PDU-008",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PDU-009",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PDU-009",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PDU-010",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-PDU-010",
+      "component": "RM-HL",
+      "expected_rate": 63000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vommdo1vg2",
+          "uom": "Nos",
+          "rate": 63000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-001",
+      "component": "RM-ECP-CAB",
+      "expected_rate": 670000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vooui4bdgu",
+          "uom": "Nos",
+          "rate": 670000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-001",
+      "component": "RM-ECP-KIT",
+      "expected_rate": 480000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voodmka8bj",
+          "uom": "Nos",
+          "rate": 480000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-001",
+      "component": "RM-ECP-IO",
+      "expected_rate": 210000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopve9napp",
+          "uom": "Nos",
+          "rate": 210000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-002",
+      "component": "RM-ECP-CAB",
+      "expected_rate": 670000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vooui4bdgu",
+          "uom": "Nos",
+          "rate": 670000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-002",
+      "component": "RM-ECP-KIT",
+      "expected_rate": 480000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voodmka8bj",
+          "uom": "Nos",
+          "rate": 480000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-002",
+      "component": "RM-ECP-IO",
+      "expected_rate": 210000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopve9napp",
+          "uom": "Nos",
+          "rate": 210000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-003",
+      "component": "RM-ECP-CAB",
+      "expected_rate": 670000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vooui4bdgu",
+          "uom": "Nos",
+          "rate": 670000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-003",
+      "component": "RM-ECP-KIT",
+      "expected_rate": 480000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voodmka8bj",
+          "uom": "Nos",
+          "rate": 480000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-003",
+      "component": "RM-ECP-IO",
+      "expected_rate": 210000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopve9napp",
+          "uom": "Nos",
+          "rate": 210000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-004",
+      "component": "RM-ECP-CAB",
+      "expected_rate": 670000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vooui4bdgu",
+          "uom": "Nos",
+          "rate": 670000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-004",
+      "component": "RM-ECP-KIT",
+      "expected_rate": 480000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voodmka8bj",
+          "uom": "Nos",
+          "rate": 480000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-004",
+      "component": "RM-ECP-IO",
+      "expected_rate": 210000.0,
+      "expected_qty": 2.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopve9napp",
+          "uom": "Nos",
+          "rate": 210000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-005",
+      "component": "RM-ECP-CAB",
+      "expected_rate": 670000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vooui4bdgu",
+          "uom": "Nos",
+          "rate": 670000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-005",
+      "component": "RM-ECP-KIT",
+      "expected_rate": 480000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voodmka8bj",
+          "uom": "Nos",
+          "rate": 480000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-005",
+      "component": "RM-ECP-IO",
+      "expected_rate": 210000.0,
+      "expected_qty": 2.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopve9napp",
+          "uom": "Nos",
+          "rate": 210000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-006",
+      "component": "RM-ECP-CAB",
+      "expected_rate": 670000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vooui4bdgu",
+          "uom": "Nos",
+          "rate": 670000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-006",
+      "component": "RM-ECP-KIT",
+      "expected_rate": 480000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voodmka8bj",
+          "uom": "Nos",
+          "rate": 480000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-006",
+      "component": "RM-ECP-IO",
+      "expected_rate": 210000.0,
+      "expected_qty": 2.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopve9napp",
+          "uom": "Nos",
+          "rate": 210000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-007",
+      "component": "RM-ECP-CAB",
+      "expected_rate": 670000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vooui4bdgu",
+          "uom": "Nos",
+          "rate": 670000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-007",
+      "component": "RM-ECP-KIT",
+      "expected_rate": 480000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voodmka8bj",
+          "uom": "Nos",
+          "rate": 480000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-007",
+      "component": "RM-ECP-IO",
+      "expected_rate": 210000.0,
+      "expected_qty": 3.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopve9napp",
+          "uom": "Nos",
+          "rate": 210000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-008",
+      "component": "RM-ECP-CAB",
+      "expected_rate": 670000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vooui4bdgu",
+          "uom": "Nos",
+          "rate": 670000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-008",
+      "component": "RM-ECP-KIT",
+      "expected_rate": 480000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voodmka8bj",
+          "uom": "Nos",
+          "rate": 480000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-008",
+      "component": "RM-ECP-IO",
+      "expected_rate": 210000.0,
+      "expected_qty": 3.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopve9napp",
+          "uom": "Nos",
+          "rate": 210000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-009",
+      "component": "RM-ECP-CAB",
+      "expected_rate": 670000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vooui4bdgu",
+          "uom": "Nos",
+          "rate": 670000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-009",
+      "component": "RM-ECP-KIT",
+      "expected_rate": 480000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voodmka8bj",
+          "uom": "Nos",
+          "rate": 480000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-009",
+      "component": "RM-ECP-IO",
+      "expected_rate": 210000.0,
+      "expected_qty": 3.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopve9napp",
+          "uom": "Nos",
+          "rate": 210000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-010",
+      "component": "RM-ECP-CAB",
+      "expected_rate": 670000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vooui4bdgu",
+          "uom": "Nos",
+          "rate": 670000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-010",
+      "component": "RM-ECP-KIT",
+      "expected_rate": 480000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voodmka8bj",
+          "uom": "Nos",
+          "rate": 480000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-ECP-010",
+      "component": "RM-ECP-IO",
+      "expected_rate": 210000.0,
+      "expected_qty": 4.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopve9napp",
+          "uom": "Nos",
+          "rate": 210000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-001",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-001",
+      "component": "RM-VFD-CAB",
+      "expected_rate": 1040000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voptv2li57",
+          "uom": "Nos",
+          "rate": 1040000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-001",
+      "component": "RM-VFD-KIT",
+      "expected_rate": 2780000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop765dni0",
+          "uom": "Nos",
+          "rate": 2780000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-001",
+      "component": "RM-VFD-IO",
+      "expected_rate": 350000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop7jl86jt",
+          "uom": "Nos",
+          "rate": 350000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-002",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-002",
+      "component": "RM-VFD-CAB",
+      "expected_rate": 1040000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voptv2li57",
+          "uom": "Nos",
+          "rate": 1040000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-002",
+      "component": "RM-VFD-KIT",
+      "expected_rate": 2780000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop765dni0",
+          "uom": "Nos",
+          "rate": 2780000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-002",
+      "component": "RM-VFD-IO",
+      "expected_rate": 350000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop7jl86jt",
+          "uom": "Nos",
+          "rate": 350000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-003",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-003",
+      "component": "RM-VFD-CAB",
+      "expected_rate": 1040000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voptv2li57",
+          "uom": "Nos",
+          "rate": 1040000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-003",
+      "component": "RM-VFD-KIT",
+      "expected_rate": 2780000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop765dni0",
+          "uom": "Nos",
+          "rate": 2780000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-003",
+      "component": "RM-VFD-IO",
+      "expected_rate": 350000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop7jl86jt",
+          "uom": "Nos",
+          "rate": 350000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-004",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-004",
+      "component": "RM-VFD-CAB",
+      "expected_rate": 1040000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voptv2li57",
+          "uom": "Nos",
+          "rate": 1040000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-004",
+      "component": "RM-VFD-KIT",
+      "expected_rate": 2780000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop765dni0",
+          "uom": "Nos",
+          "rate": 2780000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-004",
+      "component": "RM-VFD-IO",
+      "expected_rate": 350000.0,
+      "expected_qty": 2.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop7jl86jt",
+          "uom": "Nos",
+          "rate": 350000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-005",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-005",
+      "component": "RM-VFD-CAB",
+      "expected_rate": 1040000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voptv2li57",
+          "uom": "Nos",
+          "rate": 1040000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-005",
+      "component": "RM-VFD-KIT",
+      "expected_rate": 2780000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop765dni0",
+          "uom": "Nos",
+          "rate": 2780000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-005",
+      "component": "RM-VFD-IO",
+      "expected_rate": 350000.0,
+      "expected_qty": 2.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop7jl86jt",
+          "uom": "Nos",
+          "rate": 350000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-006",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-006",
+      "component": "RM-VFD-CAB",
+      "expected_rate": 1040000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voptv2li57",
+          "uom": "Nos",
+          "rate": 1040000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-006",
+      "component": "RM-VFD-KIT",
+      "expected_rate": 2780000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop765dni0",
+          "uom": "Nos",
+          "rate": 2780000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-006",
+      "component": "RM-VFD-IO",
+      "expected_rate": 350000.0,
+      "expected_qty": 2.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop7jl86jt",
+          "uom": "Nos",
+          "rate": 350000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-007",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-007",
+      "component": "RM-VFD-CAB",
+      "expected_rate": 1040000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voptv2li57",
+          "uom": "Nos",
+          "rate": 1040000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-007",
+      "component": "RM-VFD-KIT",
+      "expected_rate": 2780000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop765dni0",
+          "uom": "Nos",
+          "rate": 2780000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-007",
+      "component": "RM-VFD-IO",
+      "expected_rate": 350000.0,
+      "expected_qty": 3.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop7jl86jt",
+          "uom": "Nos",
+          "rate": 350000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-008",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-008",
+      "component": "RM-VFD-CAB",
+      "expected_rate": 1040000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voptv2li57",
+          "uom": "Nos",
+          "rate": 1040000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-008",
+      "component": "RM-VFD-KIT",
+      "expected_rate": 2780000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop765dni0",
+          "uom": "Nos",
+          "rate": 2780000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-008",
+      "component": "RM-VFD-IO",
+      "expected_rate": 350000.0,
+      "expected_qty": 3.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop7jl86jt",
+          "uom": "Nos",
+          "rate": 350000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-009",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-009",
+      "component": "RM-VFD-CAB",
+      "expected_rate": 1040000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voptv2li57",
+          "uom": "Nos",
+          "rate": 1040000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-009",
+      "component": "RM-VFD-KIT",
+      "expected_rate": 2780000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop765dni0",
+          "uom": "Nos",
+          "rate": 2780000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-009",
+      "component": "RM-VFD-IO",
+      "expected_rate": 350000.0,
+      "expected_qty": 3.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop7jl86jt",
+          "uom": "Nos",
+          "rate": 350000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-010",
+      "component": "RM-PS48",
+      "expected_rate": 125000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "volnrdq0n0",
+          "uom": "Nos",
+          "rate": 125000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-010",
+      "component": "RM-VFD-CAB",
+      "expected_rate": 1040000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voptv2li57",
+          "uom": "Nos",
+          "rate": 1040000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-010",
+      "component": "RM-VFD-KIT",
+      "expected_rate": 2780000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop765dni0",
+          "uom": "Nos",
+          "rate": 2780000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-VFD-010",
+      "component": "RM-VFD-IO",
+      "expected_rate": 350000.0,
+      "expected_qty": 4.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop7jl86jt",
+          "uom": "Nos",
+          "rate": 350000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-001",
+      "component": "RM-SCM-CAB",
+      "expected_rate": 1420000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop41pg6km",
+          "uom": "Nos",
+          "rate": 1420000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-001",
+      "component": "RM-SCM-KIT",
+      "expected_rate": 3750000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopn7bu315",
+          "uom": "Nos",
+          "rate": 3750000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-001",
+      "component": "RM-SCM-IO",
+      "expected_rate": 485000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voqpkhoo32",
+          "uom": "Nos",
+          "rate": 485000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-002",
+      "component": "RM-SCM-CAB",
+      "expected_rate": 1420000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop41pg6km",
+          "uom": "Nos",
+          "rate": 1420000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-002",
+      "component": "RM-SCM-KIT",
+      "expected_rate": 3750000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopn7bu315",
+          "uom": "Nos",
+          "rate": 3750000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-002",
+      "component": "RM-SCM-IO",
+      "expected_rate": 485000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voqpkhoo32",
+          "uom": "Nos",
+          "rate": 485000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-003",
+      "component": "RM-SCM-CAB",
+      "expected_rate": 1420000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop41pg6km",
+          "uom": "Nos",
+          "rate": 1420000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-003",
+      "component": "RM-SCM-KIT",
+      "expected_rate": 3750000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopn7bu315",
+          "uom": "Nos",
+          "rate": 3750000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-003",
+      "component": "RM-SCM-IO",
+      "expected_rate": 485000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voqpkhoo32",
+          "uom": "Nos",
+          "rate": 485000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-004",
+      "component": "RM-SCM-CAB",
+      "expected_rate": 1420000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop41pg6km",
+          "uom": "Nos",
+          "rate": 1420000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-004",
+      "component": "RM-SCM-KIT",
+      "expected_rate": 3750000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopn7bu315",
+          "uom": "Nos",
+          "rate": 3750000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-004",
+      "component": "RM-SCM-IO",
+      "expected_rate": 485000.0,
+      "expected_qty": 2.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voqpkhoo32",
+          "uom": "Nos",
+          "rate": 485000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-005",
+      "component": "RM-SCM-CAB",
+      "expected_rate": 1420000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop41pg6km",
+          "uom": "Nos",
+          "rate": 1420000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-005",
+      "component": "RM-SCM-KIT",
+      "expected_rate": 3750000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopn7bu315",
+          "uom": "Nos",
+          "rate": 3750000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-005",
+      "component": "RM-SCM-IO",
+      "expected_rate": 485000.0,
+      "expected_qty": 2.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voqpkhoo32",
+          "uom": "Nos",
+          "rate": 485000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-006",
+      "component": "RM-SCM-CAB",
+      "expected_rate": 1420000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop41pg6km",
+          "uom": "Nos",
+          "rate": 1420000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-006",
+      "component": "RM-SCM-KIT",
+      "expected_rate": 3750000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopn7bu315",
+          "uom": "Nos",
+          "rate": 3750000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-006",
+      "component": "RM-SCM-IO",
+      "expected_rate": 485000.0,
+      "expected_qty": 2.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voqpkhoo32",
+          "uom": "Nos",
+          "rate": 485000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-007",
+      "component": "RM-SCM-CAB",
+      "expected_rate": 1420000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop41pg6km",
+          "uom": "Nos",
+          "rate": 1420000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-007",
+      "component": "RM-SCM-KIT",
+      "expected_rate": 3750000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopn7bu315",
+          "uom": "Nos",
+          "rate": 3750000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-007",
+      "component": "RM-SCM-IO",
+      "expected_rate": 485000.0,
+      "expected_qty": 3.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voqpkhoo32",
+          "uom": "Nos",
+          "rate": 485000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-008",
+      "component": "RM-SCM-CAB",
+      "expected_rate": 1420000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop41pg6km",
+          "uom": "Nos",
+          "rate": 1420000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-008",
+      "component": "RM-SCM-KIT",
+      "expected_rate": 3750000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopn7bu315",
+          "uom": "Nos",
+          "rate": 3750000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-008",
+      "component": "RM-SCM-IO",
+      "expected_rate": 485000.0,
+      "expected_qty": 3.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voqpkhoo32",
+          "uom": "Nos",
+          "rate": 485000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-009",
+      "component": "RM-SCM-CAB",
+      "expected_rate": 1420000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop41pg6km",
+          "uom": "Nos",
+          "rate": 1420000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-009",
+      "component": "RM-SCM-KIT",
+      "expected_rate": 3750000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopn7bu315",
+          "uom": "Nos",
+          "rate": 3750000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-009",
+      "component": "RM-SCM-IO",
+      "expected_rate": 485000.0,
+      "expected_qty": 3.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voqpkhoo32",
+          "uom": "Nos",
+          "rate": 485000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-010",
+      "component": "RM-SCM-CAB",
+      "expected_rate": 1420000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vop41pg6km",
+          "uom": "Nos",
+          "rate": 1420000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-010",
+      "component": "RM-SCM-KIT",
+      "expected_rate": 3750000.0,
+      "expected_qty": 1.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "vopn7bu315",
+          "uom": "Nos",
+          "rate": 3750000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    },
+    {
+      "fg": "FG-SCM-010",
+      "component": "RM-SCM-IO",
+      "expected_rate": 485000.0,
+      "expected_qty": 4.0,
+      "expected_uom": "Nos",
+      "source_warehouse": "CMP RM - PCMP",
+      "item_master": {
+        "item_group": "CMP RM",
+        "stock_uom": "Nos",
+        "is_stock_item": 1,
+        "disabled": 0
+      },
+      "buying_prices": [
+        {
+          "name": "voqpkhoo32",
+          "uom": "Nos",
+          "rate": 485000.0,
+          "valid_from": "2026-11-24",
+          "valid_upto": null,
+          "buying": 1
+        }
+      ]
+    }
+  ]
+}

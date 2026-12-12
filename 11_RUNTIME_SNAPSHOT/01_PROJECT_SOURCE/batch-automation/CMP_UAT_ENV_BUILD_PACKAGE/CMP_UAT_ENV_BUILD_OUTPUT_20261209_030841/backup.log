@@ -1,0 +1,6 @@
+Backup Summary for frontend at 2026-12-09 10:09:01.016207
+Config  : /home/frappe/frappe-bench/sites/frontend/private/backups/20261209_100851-frontend-site_config_backup.json 284.0B
+Database: /home/frappe/frappe-bench/sites/frontend/private/backups/20261209_100851-frontend-database.sql.gz 1.5MiB
+Public  : /home/frappe/frappe-bench/sites/frontend/private/backups/20261209_100851-frontend-files.tar 10.0KiB
+Private : /home/frappe/frappe-bench/sites/frontend/private/backups/20261209_100851-frontend-private-files.tar 410.0KiB
+Backup for Site frontend has been successfully completed with files

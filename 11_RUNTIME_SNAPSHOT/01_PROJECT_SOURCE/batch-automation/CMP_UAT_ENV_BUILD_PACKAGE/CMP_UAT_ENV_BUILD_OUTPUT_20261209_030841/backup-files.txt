@@ -1,0 +1,6 @@
+Database backup:
+20261209_100851-frontend-database.sql.gz
+
+Files backup:
+20261209_100851-frontend-files.tar
+20261209_100851-frontend-private-files.tar

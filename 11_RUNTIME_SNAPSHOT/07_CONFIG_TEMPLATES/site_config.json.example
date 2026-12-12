@@ -1,0 +1,14 @@
+{
+  "db_name": "_677b799a02a6036a",
+  "db_password": "REPLACE_WITH_SECRET",
+  "db_type": "mariadb",
+  "db_user": "_677b799a02a6036a",
+  "domains": [
+    "muzenstudio.biz.id"
+  ],
+  "encryption_key": "REPLACE_WITH_SECRET",
+  "installed_apps": [
+    "frappe",
+    "erpnext"
+  ]
+}

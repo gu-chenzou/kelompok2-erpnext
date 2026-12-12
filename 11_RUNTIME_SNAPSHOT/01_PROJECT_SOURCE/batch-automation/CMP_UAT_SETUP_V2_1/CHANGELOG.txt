@@ -1,0 +1,8 @@
+V2.1 CHANGELOG
+1. Bench Console runner now executes the setup source with one explicit globals/locals namespace.
+   Fixes NameError for SITE and REPORT raised by the V2 exec(open(...).read()) invocation.
+2. Opening Stock Reconciliation now uses the confirmed site account:
+   5110.020 - Penyesuaian Stock - PCMP.
+3. Removed the unverified account assumptions 1171.000 and 5110.007 from preflight.
+4. No other UAT business scenario or master-data design is intentionally changed.
+5. Workbook remains excluded.

@@ -1,0 +1,33 @@
+Apps in this namespace:
+frappe, erpnext
+
+In [1]: 
+In [2]: 
+In [3]: 
+In [4]: 
+In [4]:    ...:    ...:    ...:    ...:    ...:    ...:    ...: Traceback (most recent call last):
+  File "<ipython-input-4-8260c0861a76>", line 3, in <module>
+    ns["run"]("/tmp/CMP_UAT_BUILD_PACKAGE/cmp_uat_manifest.json")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/CMP_UAT_BUILD_PACKAGE/cmp_uat_build.py", line 1322, in run
+    doc = _build_bom(d, sa_docs, manifest)
+  File "/tmp/CMP_UAT_BUILD_PACKAGE/cmp_uat_build.py", line 811, in _build_bom
+    _fail("UAT BOM total cost differs from audited live-price baseline for {}: expected {}, got {}".format(
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        defn["item"], expected_cost, doc.total_cost
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ))
+    ^^
+  File "/tmp/CMP_UAT_BUILD_PACKAGE/cmp_uat_build.py", line 26, in _fail
+    raise RuntimeError(message)
+RuntimeError: UAT BOM total cost differs from audited live-price baseline for SA-ECP: expected 852000.0, got 32000.0
+CMP_UAT_BUILD_STATUS=FAILED
+CMP_UAT_BUILD_ERROR=UAT BOM total cost differs from audited live-price baseline for SA-ECP: expected 852000.0, got 32000.0
+CMP_UAT_BUILD_STATUS=FAILED
+An exception has occurred, use %tb to see the full traceback.
+
+[0;31mSystemExit[0m[0;31m:[0m 2
+
+
+In [5]: Do you really want to exit ([y]/n)? 
+

@@ -1,0 +1,14 @@
+﻿Area,Evidence,Decision,Reason / Action
+Item/Supplier/Customer,"114 Items, 45 Suppliers, 61 Customers extracted",RECONCILED / NO CHANGE,No master inserts or duplicates.
+Warehouse,20 total; three dedicated UAT quarantine warehouses empty; shared CMP Karantina has 2 SLE and Bin,CHANGE 3 UAT FLAGS ONLY,Set is_rejected_warehouse=1 on three empty UAT warehouses; preserve shared quarantine warehouse.
+Company/Account,Company defaults point to existing PCMP accounts; both proposed expense accounts exist,RECONCILED / NO CHANGE,Do not re-import Company/Account.
+Cost Center,2 extracted; Main - PCMP used by workbook map,RECONCILED / NO CHANGE,No unsupported cost center creation.
+UOM/Conversion,239 UOM; BOM component UOMs match item stock UOM; no conversion mismatch,RECONCILED / NO CHANGE,No UOM changes.
+Price List/Item Price,"CMP Buying, CMP Selling, CMP UAT Buying; 106 Item Price rows; leaf components covered",RECONCILED / NO CHANGE,CMP UAT Buying item RM-PCB-ECP-UAT is distinct from RM-PCB-ECP.
+BOM/Sub-BOM,"91 live BOMs; 88 submitted active defaults align with workbook; 2 cancelled, 1 active non-default",RECONCILED / NO CHANGE,No BOM duplicates or direct edits. M04 final RM-WIRE qty for FG-PLC-001 is 2.5.
+SA-ECP Costing,"Live BOM-SA-ECP-001 total_cost Rp852,000",RECONCILED / NO CHANGE,"Rp32,000 is partial cost excluding RM-PCB-ECP Rp820,000."
+Workstation/Operation,"8 Workstations, 4 Workstation Types, 8 Operations",RECONCILED / NO CHANGE,Capacity/dispatch behavior still requires runtime test.
+QC,"2 templates, 3 submitted QIs (2 Accepted, 1 Rejected)",HOLD RUNTIME TEST,Verify PO/PR incoming inspection and delivery/stock-entry release gates.
+Maker-Checker,1 active Workflow references missing CMP UAT BOM Change Request DocType,HOLD / DO NOT REWIRE,Need installed custom DocType and metadata before safely enabling workflow.
+Historical PO/PR/PI,132 submitted PO; 0 PR; 0 PI,PRESERVE / BUSINESS GAP,No historical changes; test new purchasing cycle separately.
+Sales/Production/Inventory/GL,38 SO; 2 DN; 2 SI; 4 WO; 15 SE; 71 SLE; 32 GL,PRESERVE,No historical mutation; one draft DN and one draft SE remain.
