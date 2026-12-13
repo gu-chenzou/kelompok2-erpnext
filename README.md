@@ -10,15 +10,7 @@ Prepare ERPNext company data and environment for testing.
 
 This is not a Frappe or ERPNext core source-code modification project.
 
-### Project Roadmap
 
-| Stage | Description |
-|---|---|
-| 0 | Master Definition |
-| 1 + 2 | Reconciliation and Repair |
-| 3 + 4 | Environment and Preparation |
-| 5 | Post-Preparation Audit |
-| 6 | M01-M08 UAT |
 
 ### Runtime Baseline
 
